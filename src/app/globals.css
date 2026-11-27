@@ -1,0 +1,423 @@
+@import "tailwindcss";
+
+/* =========================================================
+   Design tokens — Lemorin
+   ========================================================= */
+@theme {
+  --color-navy-950: #0a1029;
+  --color-navy-900: #111a3d;
+  --color-navy-800: #1b2654;
+  --color-navy-700: #283870;
+
+  --color-seafoam-50: #f0fbf7;
+  --color-seafoam-100: #ddf5ec;
+  --color-seafoam-200: #bfeadb;
+  --color-seafoam-300: #98d9c6;
+  --color-teal-400: #5dbdb0;
+  --color-teal-500: #3ea198;
+  --color-teal-600: #2e817c;
+  --color-teal-700: #22625f;
+
+  --color-peach-100: #fff0e6;
+  --color-peach-200: #ffdcc8;
+  --color-peach-300: #ffc2a3;
+  --color-peach-400: #f6a07f;
+  --color-peach-500: #e98564;
+
+  --color-cream-50: #fffbf3;
+  --color-cream-100: #fff4de;
+  --color-cream-200: #fae6c3;
+
+  --color-lilac-100: #f3edfb;
+  --color-lilac-200: #e1d4f6;
+  --color-lilac-300: #c8b5ee;
+  --color-lilac-400: #a98fdd;
+  --color-lilac-500: #8b6fc8;
+
+  --color-gold-200: #ffecb0;
+  --color-gold-300: #ffd873;
+  --color-gold-400: #f4bd3d;
+  --color-gold-500: #d99d22;
+
+  --color-ink: #3f3557;
+  --color-ink-soft: #6c5f86;
+
+  --font-sans: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+  --font-hand: var(--font-caveat), "Comic Sans MS", cursive;
+}
+
+:root {
+  color-scheme: light;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+html,
+body {
+  background: var(--color-navy-950);
+  color: var(--color-ink);
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gold-400);
+  outline-offset: 3px;
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+/* Teks yang hanya untuk pembaca layar */
+.sr-only-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Kotak scroll dengan indikator jelas */
+.scroll-panel {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-lilac-300) transparent;
+}
+
+/* Panel dialog storybook */
+.story-panel {
+  background: linear-gradient(180deg, #fffdf8 0%, var(--color-cream-100) 100%);
+  box-shadow:
+    0 18px 40px -18px rgb(30 22 60 / 0.45),
+    0 2px 0 0 rgb(255 255 255 / 0.9) inset;
+}
+
+/* =========================================================
+   Keyframes
+   ========================================================= */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.7); }
+  50% { opacity: 1; transform: scale(1); }
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes cloud-drift {
+  from { transform: translateX(-10%); }
+  to { transform: translateX(10%); }
+}
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.92); }
+  50% { opacity: 0.9; transform: scale(1.06); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(0.6); }
+  70% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  20% { transform: translateX(-7px) rotate(-4deg); }
+  40% { transform: translateX(6px) rotate(3deg); }
+  60% { transform: translateX(-4px) rotate(-2deg); }
+  80% { transform: translateX(3px) rotate(1deg); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes hop {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-14px); }
+  60% { transform: translateY(-14px); }
+}
+
+/* Karakter Nindy */
+@keyframes leg-swing {
+  0%, 100% { transform: rotate(20deg); }
+  50% { transform: rotate(-20deg); }
+}
+@keyframes leg-swing-rev {
+  0%, 100% { transform: rotate(-20deg); }
+  50% { transform: rotate(20deg); }
+}
+@keyframes arm-swing {
+  0%, 100% { transform: rotate(-18deg); }
+  50% { transform: rotate(18deg); }
+}
+@keyframes arm-swing-rev {
+  0%, 100% { transform: rotate(18deg); }
+  50% { transform: rotate(-18deg); }
+}
+@keyframes body-bob {
+  0%, 50%, 100% { transform: translateY(0); }
+  25%, 75% { transform: translateY(-3px); }
+}
+@keyframes breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.5px); }
+}
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+@keyframes hair-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(2.5deg); }
+}
+@keyframes arm-raise-front {
+  0%, 100% { transform: rotate(-150deg); }
+  50% { transform: rotate(-125deg); }
+}
+@keyframes arm-raise-back {
+  0%, 100% { transform: rotate(150deg); }
+  50% { transform: rotate(128deg); }
+}
+@keyframes arm-idle {
+  0%, 100% { transform: rotate(2deg); }
+  50% { transform: rotate(-2deg); }
+}
+
+/* Kepiting */
+@keyframes claw-snap {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  70% { transform: rotate(-22deg); }
+  85% { transform: rotate(4deg); }
+}
+@keyframes eye-wobble {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(5deg); }
+}
+
+/* Kunci & gembok */
+@keyframes key-fly {
+  0% { opacity: 0; transform: translate(0, 140px) rotate(-30deg) scale(0.7); }
+  25% { opacity: 1; }
+  100% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+}
+@keyframes key-turn {
+  0% { transform: scaleX(1); }
+  50% { transform: scaleX(0.15); }
+  100% { transform: scaleX(1) rotate(90deg); }
+}
+@keyframes shackle-open {
+  0% { transform: translateY(0) rotate(0deg); }
+  60% { transform: translateY(-18px) rotate(0deg); }
+  100% { transform: translateY(-18px) rotate(-28deg); }
+}
+@keyframes wave-sweep {
+  0% { transform: translateY(105%); }
+  45% { transform: translateY(0%); }
+  60% { transform: translateY(0%); }
+  100% { transform: translateY(-110%); }
+}
+@keyframes zoom-in {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(1.6); opacity: 0; }
+}
+@keyframes camera-arrive {
+  from { transform: scale(0.82) translateY(4%); }
+  to { transform: scale(1) translateY(0); }
+}
+
+/* Perayaan */
+@keyframes confetti-fall {
+  0% { opacity: 0; transform: translate3d(0, -10vh, 0) rotate(0deg); }
+  10% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(var(--dx, 0px), 105vh, 0) rotate(var(--rot, 540deg)); }
+}
+@keyframes smoke-rise {
+  0% { opacity: 0; transform: translateY(0) scale(0.6); }
+  20% { opacity: 0.7; }
+  100% { opacity: 0; transform: translateY(-46px) scale(1.4); }
+}
+@keyframes flame-flicker {
+  0%, 100% { transform: rotate(-3deg) scaleY(1); }
+  33% { transform: rotate(2deg) scaleY(1.06); }
+  66% { transform: rotate(-1deg) scaleY(0.95); }
+}
+@keyframes grow-up {
+  0% { transform: scaleY(0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: scaleY(1); opacity: 1; }
+}
+@keyframes plank-drop {
+  from { transform: translateY(-60px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes grow-tall {
+  from { transform: scale(0.55); }
+  to { transform: scale(1); }
+}
+@keyframes balloon-float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+/* =========================================================
+   Utilitas animasi (dipakai dari komponen)
+   ========================================================= */
+.anim-float { animation: float 4s ease-in-out infinite; }
+.anim-twinkle { animation: twinkle 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.anim-sway { animation: sway 5s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+.anim-glow { animation: glow-pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.anim-drift { animation: drift 18s linear infinite; }
+.anim-cloud { animation: cloud-drift 40s ease-in-out infinite alternate; }
+.anim-fade-in { animation: fade-in 0.6s ease-out both; }
+.anim-fade-up { animation: fade-up 0.6s ease-out both; }
+.anim-pop-in { animation: pop-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+.anim-shake { animation: shake 0.5s ease-in-out; }
+.anim-bob { animation: bob 2.4s ease-in-out infinite; }
+.anim-hop { animation: hop 0.9s ease-in-out 2; }
+.anim-balloon { animation: balloon-float 5s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+.anim-grow { animation: grow-up 1s cubic-bezier(0.3, 1.3, 0.5, 1) both; transform-box: fill-box; transform-origin: bottom center; }
+.anim-camera-arrive { animation: camera-arrive 1.4s cubic-bezier(0.25, 0.8, 0.3, 1) both; }
+.anim-grow-tall { animation: grow-tall 1.8s cubic-bezier(0.3, 1.2, 0.5, 1) 0.3s both; transform-origin: bottom center; }
+
+/* ---------- Nindy ---------- */
+.nindy .part { transform-box: view-box; }
+.nindy .eyes { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
+.nindy .hair-back { animation: hair-sway 4s ease-in-out infinite; }
+
+[data-pose="idle"] .nindy .upper { animation: breathe 3.2s ease-in-out infinite; }
+[data-pose="idle"] .nindy .arm-front { animation: arm-idle 3.2s ease-in-out infinite; }
+[data-pose="idle"] .nindy .arm-back { animation: arm-idle 3.2s ease-in-out infinite reverse; }
+
+[data-pose="walk"] .nindy .leg-front { animation: leg-swing 0.62s ease-in-out infinite; }
+[data-pose="walk"] .nindy .leg-back { animation: leg-swing-rev 0.62s ease-in-out infinite; }
+[data-pose="walk"] .nindy .arm-front { animation: arm-swing 0.62s ease-in-out infinite; }
+[data-pose="walk"] .nindy .arm-back { animation: arm-swing-rev 0.62s ease-in-out infinite; }
+[data-pose="walk"] .nindy .upper { animation: body-bob 0.62s ease-in-out infinite; }
+
+[data-pose="celebrate"] .nindy .arm-front { animation: arm-raise-front 0.7s ease-in-out infinite; }
+[data-pose="celebrate"] .nindy .arm-back { animation: arm-raise-back 0.7s ease-in-out infinite; }
+[data-pose="celebrate"] .nindy .whole { animation: hop 1.4s ease-in-out infinite; }
+
+/* ---------- Kepiting ---------- */
+.crab .claw { transform-box: view-box; }
+.crab .eye-stalk { transform-box: view-box; animation: eye-wobble 2.8s ease-in-out infinite; }
+[data-crab="talk"] .crab .claw-left { animation: claw-snap 1.1s ease-in-out infinite; }
+[data-crab="talk"] .crab .claw-right { animation: claw-snap 1.1s ease-in-out infinite 0.4s; }
+[data-crab="idle"] .crab .body { animation: bob 2.6s ease-in-out infinite; }
+[data-crab="happy"] .crab .body { animation: hop 0.8s ease-in-out infinite; }
+
+/* ---------- Lilin ---------- */
+.candle-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scale(calc(1 - var(--blow, 0) * 0.75));
+  transition: transform 0.08s linear, opacity 0.3s ease;
+}
+.candle-flame .flicker {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flame-flicker 0.9s ease-in-out infinite;
+}
+.candle-smoke {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: smoke-rise 2.2s ease-out both;
+}
+
+/* ---------- Tirai (lipatan dengan CSS gradient) ---------- */
+.curtain-panel {
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / 0) 70%, rgb(40 10 40 / 0.25) 100%),
+    repeating-linear-gradient(
+      90deg,
+      #b84a6a 0px,
+      #d8668a 18px,
+      #e98aa6 30px,
+      #c9567a 44px,
+      #a43e5e 56px
+    );
+  box-shadow: inset 0 -10px 30px rgb(60 10 40 / 0.35);
+  transition: transform 1.7s cubic-bezier(0.6, 0.05, 0.25, 1), opacity 0.6s ease;
+}
+.curtain-valance {
+  background:
+    radial-gradient(circle at 50% 0%, #f0a0b8 0 22px, transparent 23px) 0 100% / 48px 26px repeat-x,
+    linear-gradient(180deg, #c9567a, #a43e5e);
+}
+
+/* ---------- Confetti ---------- */
+.confetti-piece {
+  position: absolute;
+  top: 0;
+  animation: confetti-fall var(--dur, 3s) cubic-bezier(0.3, 0.6, 0.5, 1) var(--delay, 0s) both;
+  will-change: transform, opacity;
+}
+
+/* ---------- Jembatan ---------- */
+.plank { transform-box: fill-box; }
+.bridge-open .plank { animation: plank-drop 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+
+/* ---------- Final message stagger ---------- */
+.reveal-line { animation: fade-up 0.7s ease-out both; }
+.show-all .reveal-line,
+.show-all .anim-grow { animation-delay: 0s !important; }
+
+/* =========================================================
+   Reduced motion: animasi dekoratif dimatikan,
+   gerakan besar diganti fade (diatur juga dari JS).
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .anim-float,
+  .anim-twinkle,
+  .anim-sway,
+  .anim-glow,
+  .anim-drift,
+  .anim-cloud,
+  .anim-bob,
+  .anim-hop,
+  .anim-balloon,
+  .nindy .hair-back,
+  .nindy .upper,
+  .nindy .whole,
+  .crab .eye-stalk,
+  .crab .body,
+  .candle-flame .flicker {
+    animation: none !important;
+  }
+  .anim-shake { animation: fade-in 0.3s ease-out; }
+  .anim-pop-in,
+  .anim-fade-up,
+  .reveal-line { animation-name: fade-in; }
+  .anim-grow { animation-name: fade-in; }
+  .anim-camera-arrive { animation: fade-in 0.5s ease-out both; }
+  .anim-grow-tall { animation: fade-in 0.5s ease-out both; }
+  .confetti-piece { display: none; }
+  .curtain-panel { transition: opacity 0.6s ease; }
+  .bridge-open .plank { animation-name: fade-in; }
+  [data-pose="celebrate"] .nindy .arm-front { animation: none; transform: rotate(-140deg); }
+  [data-pose="celebrate"] .nindy .arm-back { animation: none; transform: rotate(140deg); }
+}

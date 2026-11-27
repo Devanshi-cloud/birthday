@@ -15,6 +15,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // Kurangi pengindeksan mesin pencari. Ini BUKAN perlindungan akses.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noimageindex" }],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

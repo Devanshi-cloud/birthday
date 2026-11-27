@@ -1,0 +1,7 @@
+# Netlify mendeteksi Next.js otomatis dan memasang runtime Next.js-nya sendiri.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
