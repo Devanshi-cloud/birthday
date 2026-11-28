@@ -17,20 +17,18 @@ export interface PhotoAsset {
 }
 
 export const photoAssets: Record<PhotoId | "birthday", PhotoAsset> = {
-  "photo-1": { src: "/images/photos/nindy-01.jpg", width: 800, height: 1000 },
-  "photo-2": { src: "/images/photos/nindy-02.jpg", width: 800, height: 1000 },
-  "photo-3": { src: "/images/photos/nindy-03.jpg", width: 800, height: 1000 },
-  birthday: { src: "/images/photos/nindy-birthday.jpg", width: 800, height: 1000 },
+  "photo-1": { src: "/images/photos/prashant-childhood.jpeg", width: 900, height: 1600 },
+  "photo-2": { src: "/images/photos/prashant-portrait.jpeg", width: 1102, height: 620 },
+  "photo-3": { src: "/images/photos/shared-coffee.jpeg", width: 680, height: 1208 },
+  birthday: { src: "/images/photos/prashant-selfie.png", width: 1486, height: 840 },
 };
 
 /**
- * Lagu pilihan di kartu "Suara & musik". Ganti ID-nya dengan lagu lain dari Spotify:
- * ambil bagian setelah /track/ pada link, mis. open.spotify.com/track/<ID>?si=...
- * Pemutar Spotify baru dimuat setelah tombol putar ditekan.
+ * Personal song played from the sound and music card.
  */
-export const spotifyTrack = {
-  id: "6cnhP7JmTV1CHJJEonNC4b",
-  label: "Lagu dari Arin",
+export const birthdaySong = {
+  src: "/audio/devanshi-song.mp3",
+  label: "Song from Devanshi",
 } as const;
 
 export type SfxName =

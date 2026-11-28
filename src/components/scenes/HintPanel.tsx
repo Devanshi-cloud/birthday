@@ -28,7 +28,7 @@ export function HintPanel() {
             <li key={h.id} className="rounded-3xl bg-white/80 px-4 py-3 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="font-bold text-ink">
-                  Petunjuk {i + 1}
+                  Hint {i + 1}
                   <span className="ml-2 rounded-full bg-lilac-100 px-2.5 py-0.5 text-sm font-semibold text-lilac-500">
                     {h.position}
                   </span>
@@ -41,7 +41,7 @@ export function HintPanel() {
                     className="min-h-11 rounded-full bg-seafoam-100 px-4 font-semibold text-teal-700 transition hover:bg-seafoam-200"
                     data-testid={`hint-open-${i}`}
                   >
-                    Buka petunjuk
+                    Reveal hint
                   </button>
                 )}
               </div>
@@ -55,7 +55,7 @@ export function HintPanel() {
                       className="min-h-11 rounded-full px-4 font-semibold text-ink-soft underline underline-offset-4"
                       data-testid={`hint-reveal-${i}`}
                     >
-                      Tunjukkan angkanya
+                      Show the number
                     </button>
                   ) : (
                     <span

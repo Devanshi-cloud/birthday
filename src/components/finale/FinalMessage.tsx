@@ -9,7 +9,7 @@ const STEP = 0.9; // detik antar baris
 
 /**
  * Ucapan penutup tampil bertahap (fade), bisa ditampilkan semua sekaligus.
- * Saat "Lovee sekebonnn" muncul, bunga-bunga tumbuh di bawah layar.
+ * Saat "Stay Blessed baby!" muncul, bunga-bunga tumbuh di bawah layar.
  */
 export function FinalMessage({
   onAlbum,

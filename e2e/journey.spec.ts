@@ -44,36 +44,36 @@ test.describe("perjalanan lengkap", () => {
     page.on("pageerror", (e) => errors.push(e.message));
 
     await page.goto("/");
-    await page.getByRole("button", { name: "Ikuti ombaknya" }).click();
+    await page.getByRole("button", { name: "Follow the waves" }).click();
     await page.getByTestId("start-story").click();
 
     // Cerita: lima potongan, satu pilihan.
     for (let i = 0; i < 5; i++) {
-      const choice = page.getByRole("button", { name: /Memang begitu orangnya/ });
+      const choice = page.getByRole("button", { name: /He loves taking pictures/ });
       if (await choice.isVisible()) {
         await choice.click();
-        await expect(page.getByText("Tenang, kami sudah mulai terbiasa kok.")).toBeVisible();
+        await expect(page.getByText("That’s right. He always knows how to capture a moment.")).toBeVisible();
       }
       await page.getByTestId("story-next").click();
     }
 
     // Kode: belum lengkap, salah (input tidak hilang), petunjuk, lalu benar.
-    const input = page.getByLabel("Kode rahasia enam angka");
-    await input.fill("2811");
+    const input = page.getByLabel("Six-digit secret code");
+    await input.fill("1112");
     await page.getByTestId("code-submit").click();
-    await expect(page.getByText("Kuncinya butuh enam angka, ya.")).toBeVisible();
-    await input.fill("281101");
+    await expect(page.getByText("Your key needs all six digits.")).toBeVisible();
+    await input.fill("111203");
     await page.getByTestId("code-submit").click();
-    await expect(page.getByText("Hmm… kuncinya belum cocok.")).toBeVisible();
-    await expect(input).toHaveValue("281101");
+    await expect(page.getByText("Hmm… that key doesn’t quite fit.")).toBeVisible();
+    await expect(input).toHaveValue("111203");
     for (let i = 0; i < 3; i++) {
       await page.getByTestId(`hint-open-${i}`).click();
       await page.getByTestId(`hint-reveal-${i}`).click();
     }
-    await expect(page.getByTestId("hint-value-2")).toHaveText("00");
+    await expect(page.getByTestId("hint-value-2")).toHaveText("02");
     await input.press("Backspace");
-    await input.press("0");
-    await expect(input).toHaveValue("281100");
+    await input.press("2");
+    await expect(input).toHaveValue("111202");
     await input.press("Enter");
     await page.getByTestId("skip-unlock").click();
 
@@ -87,47 +87,47 @@ test.describe("perjalanan lengkap", () => {
 
     // Kuis jarak: salah dua kali → bantuan tambahan → benar.
     await next.click();
-    await expect(action).toHaveText("Baca papan proyek");
+    await expect(action).toHaveText("Read the project board");
     await action.click();
     await page.getByTestId("quiz-option-260").click();
-    await expect(page.getByText(/Coba jumlahkan dua ruas jalannya dulu/)).toBeVisible();
+    await expect(page.getByText(/Add the two parts of the path together/)).toBeVisible();
     await page.getByTestId("quiz-option-320").click();
-    await expect(page.getByText(/Bantuan: 120 \+ 180/)).toBeVisible();
+    await expect(page.getByText(/Hint: 120 \+ 180/)).toBeVisible();
     await page.getByTestId("quiz-option-300").click();
-    await expect(page.getByText("Betul! 300 meter.")).toBeVisible();
+    await expect(page.getByText("That’s right! 300 metres.")).toBeVisible();
     await page.getByTestId("quiz-continue").click();
 
     // Foto pertama.
     await next.click();
-    await expect(action).toHaveText("Lihat isinya");
+    await expect(action).toHaveText("Look inside");
     await action.click();
-    await expect(page.getByText("Oh, ternyata ada kamu di sini.")).toBeVisible();
+    await expect(page.getByText("A little glimpse of the boy who grew up to become my favourite person.")).toBeVisible();
     await page.getByTestId("photo-close").click();
     await expect(page.getByTestId("open-album")).toContainText("1");
 
     // Kuis perkalian.
     await next.click();
-    await expect(action).toHaveText("Ngobrol sama kepiting");
+    await expect(action).toHaveText("Talk to the crab");
     await action.click();
     await page.getByTestId("quiz-option-54").click();
-    await expect(page.getByText(/7 × 4 itu 28/)).toBeVisible();
+    await expect(page.getByText(/7 × 4 is 28/)).toBeVisible();
     await page.getByTestId("quiz-option-56").click();
     await page.getByTestId("quiz-continue").click();
 
     // Taman kenangan.
-    await expect(page.getByTestId("memory-progress")).toHaveText("Kenangan ditemukan: 0/3");
-    for (const label of ["Lihat foto di bangku", "Lihat foto di lampu"]) {
+    await expect(page.getByTestId("memory-progress")).toHaveText("Memories found: 0/3");
+    for (const label of ["Look at the photo by the bench", "Look at the photo by the lamp"]) {
       await next.click();
       await expect(action).toHaveText(label);
       await action.click();
       await page.getByTestId("photo-close").click();
     }
     await next.click();
-    await expect(action).toHaveText("Buka surat");
+    await expect(action).toHaveText("Open the letter");
     await action.click();
-    await expect(page.getByTestId("letter-body")).toContainText("Terima kasih sudah jadi temanku.");
+    await expect(page.getByTestId("letter-body")).toContainText("I love you, more than these words could ever hold.");
     await page.getByTestId("letter-close").click();
-    await expect(page.getByTestId("memory-progress")).toHaveText("Kenangan ditemukan: 3/3");
+    await expect(page.getByTestId("memory-progress")).toHaveText("Memories found: 3/3");
 
     // Album: foto tidak dihitung dua kali.
     await page.getByTestId("open-album").click();
@@ -136,13 +136,13 @@ test.describe("perjalanan lengkap", () => {
 
     // Panggung.
     await next.click();
-    await expect(action).toHaveText("Masuk ke panggung");
+    await expect(action).toHaveText("Enter the stage");
     await action.click();
     await page.getByTestId("open-curtain").click();
-    await expect(page.getByRole("heading", { name: "Happy Birthday, Nindy Kumala Sari!" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Happy Birthday, My Love! 🎂🤍" })).toBeVisible();
     await page.getByTestId("wish-ready").click();
     await page.getByTestId("blow-click").click();
-    await expect(page.getByTestId("final-message")).toContainText("Lovee sekebonnn");
+    await expect(page.getByTestId("final-message")).toContainText("Stay Blessed baby!");
 
     // Refresh → resume ke checkpoint stabil.
     await page.reload();
@@ -152,12 +152,27 @@ test.describe("perjalanan lengkap", () => {
     // Restart dengan konfirmasi.
     await page.getByTestId("final-restart").click();
     await page.getByTestId("confirm-restart").click();
-    await expect(page.getByRole("button", { name: "Ikuti ombaknya" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Follow the waves" })).toBeVisible();
     const stored = await page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? "{}"), STORAGE_KEY);
     expect(stored.stage).toBe("intro");
     expect(stored.foundPhotos).toEqual([]);
 
     expect(errors).toEqual([]);
+  });
+});
+
+test.describe("story choices", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  test("choosing parachute gliding lets him start the story again", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Follow the waves" }).click();
+    await page.getByTestId("start-story").click();
+    await page.getByTestId("story-next").click();
+    await page.getByRole("button", { name: /He loves going parachute gliding/ }).click();
+    await expect(page.getByText("That brings back an unpleasant memory for him. Let’s start again.")).toBeVisible();
+    await page.getByRole("button", { name: "Start again" }).click();
+    await expect(page.getByTestId("story-panel").locator('span[aria-hidden="true"]')).toContainText("Once upon a time, a little family welcomed someone");
   });
 });
 
@@ -176,14 +191,14 @@ test.describe("gerak karakter", () => {
     await page.keyboard.up("ArrowRight");
     // Batas sebelum jembatan.
     expect(await playerX(page)).toBeLessThanOrEqual(930 - 44 + 1);
-    await expect(page.getByText(/Jembatannya belum turun/)).toBeVisible();
+    await expect(page.getByText(/The bridge is still up/)).toBeVisible();
 
     // Mundur sedikit ke dekat papan proyek.
     await page.keyboard.down("ArrowLeft");
     await page.waitForTimeout(250);
     await page.keyboard.up("ArrowLeft");
     const action = page.getByTestId("world-action");
-    await expect(action).toHaveText("Baca papan proyek");
+    await expect(action).toHaveText("Read the project board");
     await page.keyboard.press("e");
     await expect(page.getByRole("dialog")).toBeVisible();
     const before = await playerX(page);

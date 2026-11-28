@@ -74,12 +74,20 @@ export function StoryScene({ onDone, reducedMotion }: { onDone: () => void; redu
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [response, setResponse] = useState<string | null>(null);
+  const [restartStory, setRestartStory] = useState(false);
   const audio = useAudio();
   const beat = story.beats[index];
   const complete = revealed || reducedMotion;
 
   const next = () => {
     audio.play("click");
+    if (beat.kind === "choice" && restartStory) {
+      setIndex(0);
+      setRevealed(false);
+      setResponse(null);
+      setRestartStory(false);
+      return;
+    }
     if (index >= story.beats.length - 1) {
       onDone();
       return;
@@ -87,6 +95,7 @@ export function StoryScene({ onDone, reducedMotion }: { onDone: () => void; redu
     setIndex(index + 1);
     setRevealed(false);
     setResponse(null);
+    setRestartStory(false);
   };
 
   /** Tap pertama menyelesaikan teks; tap berikutnya melanjutkan (untuk beat tanpa pilihan). */
@@ -136,7 +145,7 @@ export function StoryScene({ onDone, reducedMotion }: { onDone: () => void; redu
         )}
 
         {complete && beat.kind === "choice" && (
-          <div className="mt-3 flex flex-col gap-2" role="group" aria-label="Pilih jawabanmu">
+          <div className="mt-3 flex flex-col gap-2" role="group" aria-label="Choose your answer">
             {!response &&
               beat.choices.map((c) => (
                 <Button
@@ -146,6 +155,7 @@ export function StoryScene({ onDone, reducedMotion }: { onDone: () => void; redu
                   onClick={() => {
                     audio.play("click");
                     setResponse(c.response);
+                    setRestartStory(Boolean(c.restart));
                   }}
                 >
                   {c.label}
@@ -166,14 +176,14 @@ export function StoryScene({ onDone, reducedMotion }: { onDone: () => void; redu
               className="min-h-11 rounded-full px-3 text-sm font-semibold text-ink-soft underline underline-offset-4"
               onClick={() => setRevealed(true)}
             >
-              Tampilkan semua
+              Show all
             </button>
           ) : (
             <span />
           )}
           {complete && (beat.kind !== "choice" || response) && (
             <Button onClick={next} className="anim-fade-up" data-testid="story-next">
-              {beat.kind === "choice" ? beat.continueButton : beat.button}
+              {beat.kind === "choice" ? (restartStory ? "Start again" : beat.continueButton) : beat.button}
             </Button>
           )}
         </div>

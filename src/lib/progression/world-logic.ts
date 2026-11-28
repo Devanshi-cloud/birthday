@@ -74,7 +74,7 @@ export interface Objective {
 
 export function getObjective(s: ProgressState): Objective {
   if (!hasQuiz(s, "distance")) {
-    return { text: "Baca papan proyek sebelum jembatan", targetId: "sign" };
+    return { text: "Read the project board before the bridge", targetId: "sign" };
   }
   if (!hasPhoto(s, "photo-1")) {
     return { text: "Cari yang berkilau di dekat bunga", targetId: "bottle", detail: photoOneHint };
@@ -93,7 +93,7 @@ export function getObjective(s: ProgressState): Objective {
       targetId,
     };
   }
-  return { text: "Ikuti jalan ke tempat terakhir", targetId: "stage" };
+  return { text: "Follow the path to the final stop", targetId: "stage" };
 }
 
 /** Titik muncul setelah refresh: sedikit sebelum tujuan saat ini, tidak melewati batas. */

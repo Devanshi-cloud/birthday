@@ -32,7 +32,7 @@ function HoldButton({
   return (
     <button
       type="button"
-      aria-label={dir === "left" ? "Jalan ke kiri (tekan dan tahan)" : "Jalan ke kanan (tekan dan tahan)"}
+      aria-label={dir === "left" ? "Move left (press and hold)" : "Move right (press and hold)"}
       disabled={disabled}
       onPointerDown={down}
       onPointerUp={up}
@@ -95,7 +95,7 @@ export function MobileControls({
           : "bg-white/60 text-sm font-semibold text-ink-soft"
       }`}
     >
-      {actionLabel ?? "Dekati sesuatu yang bercahaya ✨"}
+      {actionLabel ?? "Move closer to something glowing ✨"}
     </button>
   );
 
@@ -125,7 +125,7 @@ export function MobileControls({
       </div>
       {showKeyboardHint && !easyMode && (
         <p className="mt-2 text-center text-xs font-semibold text-ink-soft">
-          Keyboard: ← → atau A / D untuk jalan · E atau Enter untuk aksi
+          Keyboard: ← → or A / D to move · E or Enter to interact
         </p>
       )}
     </div>

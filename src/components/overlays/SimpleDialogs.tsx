@@ -10,7 +10,7 @@ export function SpeechDialog({
   title,
   speaker,
   lines,
-  button = "Oke",
+  button = "Okay",
   onClose,
 }: {
   title: string;

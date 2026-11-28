@@ -159,11 +159,11 @@ export function WorldScene({
   const toggleEasy = () => dispatch({ type: "SET_EASY_MODE", on: !progress.easyMode });
 
   return (
-    <section className="flex h-dvh flex-col overflow-hidden bg-cream-100" aria-label="Dunia Lemorin">
+    <section className="flex h-dvh flex-col overflow-hidden bg-cream-100" aria-label="Birthday adventure">
       {/* HUD atas — tidak menutupi area permainan */}
       <header className="relative z-10 flex items-center gap-2 bg-cream-100/95 py-2 pl-[max(0.75rem,var(--safe-left))] pr-[max(4rem,calc(var(--safe-right)+4rem))] pt-[max(0.5rem,var(--safe-top))]">
         <div className="min-w-0 flex-1" role="status" aria-live="polite">
-          <p className="text-[11px] font-bold tracking-widest text-ink-soft uppercase">Tujuan</p>
+          <p className="text-[11px] font-bold tracking-widest text-ink-soft uppercase">Your next stop</p>
           <p className="line-clamp-2 text-sm leading-tight font-extrabold text-ink sm:text-base" data-testid="objective">
             {objective.text}
           </p>
@@ -172,7 +172,7 @@ export function WorldScene({
           type="button"
           onClick={() => setDialog({ kind: "album" })}
           className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-white px-3 font-bold text-ink ring-2 ring-lilac-200"
-          aria-label={`${worldText.album}, ${progress.foundPhotos.length} foto`}
+          aria-label={`${worldText.album}, ${progress.foundPhotos.length} photos`}
           data-testid="open-album"
         >
           <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
@@ -187,7 +187,7 @@ export function WorldScene({
           type="button"
           onClick={toggleEasy}
           aria-pressed={progress.easyMode}
-          aria-label="Navigasi mudah"
+          aria-label="Easy Navigation"
           className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm font-bold ring-2 ${
             progress.easyMode ? "bg-teal-600 text-white ring-teal-700" : "bg-white text-ink ring-lilac-200"
           }`}
@@ -196,8 +196,8 @@ export function WorldScene({
           <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
             <path d="M4 12 H18 M13 6 L19 12 L13 18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          <span className="sm:hidden">{progress.easyMode ? "Mudah ✓" : "Mudah"}</span>
-          <span className="hidden sm:inline">{progress.easyMode ? "Navigasi mudah: nyala" : "Navigasi mudah"}</span>
+          <span className="sm:hidden">{progress.easyMode ? "Easy ✓" : "Easy"}</span>
+          <span className="hidden sm:inline">{progress.easyMode ? "Easy Navigation: on" : "Easy Navigation"}</span>
         </button>
       </header>
 
@@ -292,10 +292,10 @@ export function WorldScene({
       {dialog?.kind === "letter" && <LetterDialog mode={dialog.mode} onClose={closeDialog} />}
       {dialog?.kind === "crab-not-ready" && (
         <SpeechDialog
-          title="Penjaga jalan"
+          title="Path guardian"
           speaker={<CrabCharacter mood="talk" className="h-20 w-28" />}
           lines={crabNotReady}
-          button="Oke, aku cari dulu"
+          button="Okay, I’ll look around"
           onClose={closeDialog}
         />
       )}

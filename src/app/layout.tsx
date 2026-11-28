@@ -15,8 +15,8 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  title: "Ada sesuatu untukmu ✨",
-  description: "Ada sesuatu untukmu ✨",
+  title: "A Birthday Story for Prashant",
+  description: "A little birthday adventure made with love for Prashant.",
   robots: {
     index: false,
     follow: false,
@@ -34,7 +34,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="id" className={`${nunito.variable} ${caveat.variable} antialiased`}>
+    <html lang="en" className={`${nunito.variable} ${caveat.variable} antialiased`}>
       <body className="min-h-dvh">{children}</body>
     </html>
   );

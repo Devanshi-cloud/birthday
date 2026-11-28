@@ -30,8 +30,8 @@ export function MemoryAlbum({
   const all: (PhotoId | "birthday")[] = includeBirthday ? [...items, "birthday"] : items;
 
   const captionFor = (id: PhotoId | "birthday") =>
-    id === "birthday" ? ["Happy birthday, Nindy!"] : photos[id].caption;
-  const altFor = (id: PhotoId | "birthday") => (id === "birthday" ? "Foto ulang tahun Nindy" : photos[id].alt);
+    id === "birthday" ? ["Happy birthday, Prashant!"] : photos[id].caption;
+  const altFor = (id: PhotoId | "birthday") => (id === "birthday" ? "Birthday photo of Prashant" : photos[id].alt);
 
   return (
     <Dialog
@@ -39,15 +39,15 @@ export function MemoryAlbum({
       onClose={selected ? () => setSelected(null) : onClose}
       title={worldText.albumTitle}
       size="lg"
-      closeLabel={selected ? "Kembali ke album" : "Tutup album"}
+      closeLabel={selected ? "Back to album" : "Close album"}
       footer={
         selected ? (
           <Button variant="secondary" onClick={() => setSelected(null)} data-autofocus>
-            Kembali ke album
+            Back to album
           </Button>
         ) : (
           <Button onClick={onClose} data-autofocus>
-            Tutup album
+            Close album
           </Button>
         )
       }
@@ -75,7 +75,7 @@ export function MemoryAlbum({
                 type="button"
                 onClick={() => setSelected(id)}
                 className="block w-full rounded-lg text-left transition active:scale-[0.98]"
-                aria-label={`Buka foto: ${altFor(id)}`}
+                aria-label={`Open photo: ${altFor(id)}`}
                 data-testid={`album-photo-${id}`}
               >
                 <PolaroidFrame rotate={i % 2 ? 2 : -2}>
@@ -93,7 +93,7 @@ export function MemoryAlbum({
                 data-testid="album-letter"
               >
                 <Envelope className="h-16 w-auto" />
-                Baca surat lagi
+                Read the letter again
               </button>
             </li>
           )}

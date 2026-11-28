@@ -21,7 +21,7 @@ export function LetterDialog({ mode, onClose }: { mode: "first" | "reread"; onCl
     <Dialog
       open
       onClose={onClose}
-      title="Surat untuk Nindy"
+      title="A letter for Prashant"
       hideTitle
       size="md"
       footer={
@@ -43,7 +43,7 @@ export function LetterDialog({ mode, onClose }: { mode: "first" | "reread"; onCl
               {p}
             </p>
           ))}
-          <p className="font-hand mt-6 text-2xl leading-snug text-lilac-500">{letter.signature}</p>
+          <p className="font-hand mt-6 whitespace-pre-line text-2xl leading-snug text-lilac-500">{letter.signature}</p>
         </article>
       </div>
     </Dialog>

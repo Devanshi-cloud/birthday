@@ -26,13 +26,13 @@ export interface WorldObjectDef {
 }
 
 export const worldObjects: Record<WorldObjectId, WorldObjectDef> = {
-  sign: { id: "sign", x: 820, action: "Baca papan proyek", place: "Papan proyek" },
-  bottle: { id: "bottle", x: 1830, action: "Lihat isinya", place: "Taman bunga" },
-  crab: { id: "crab", x: 2330, action: "Ngobrol sama kepiting", place: "Penjaga jalan" },
-  bench: { id: "bench", x: 2720, action: "Lihat foto di bangku", place: "Bangku taman" },
-  lamp: { id: "lamp", x: 3040, action: "Lihat foto di lampu", place: "Lampu taman" },
-  mailbox: { id: "mailbox", x: 3340, action: "Buka surat", place: "Kotak surat" },
-  stage: { id: "stage", x: 3900, action: "Masuk ke panggung", place: "Panggung" },
+  sign: { id: "sign", x: 820, action: "Read the project board", place: "Project board" },
+  bottle: { id: "bottle", x: 1830, action: "Look inside", place: "Flower garden" },
+  crab: { id: "crab", x: 2330, action: "Talk to the crab", place: "Path guardian" },
+  bench: { id: "bench", x: 2720, action: "Look at the photo by the bench", place: "Garden bench" },
+  lamp: { id: "lamp", x: 3040, action: "Look at the photo by the lamp", place: "Garden lamp" },
+  mailbox: { id: "mailbox", x: 3340, action: "Open the letter", place: "Mailbox" },
+  stage: { id: "stage", x: 3900, action: "Enter the stage", place: "Stage" },
 };
 
 /** Lokasi landmark (untuk dekorasi & batas). */
