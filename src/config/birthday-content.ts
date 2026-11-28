@@ -51,7 +51,7 @@ export const story: { title: string; beats: StoryBeat[] } = {
     },
     {
       kind: "text",
-      text: "He grew up with dreams of his own, building little ventures and chasing ideas along the way. I admire how he puts his heart into everything he does. And somewhere along his journey, he became my favourite person to cheer for. ❤️",
+      text: "He grew up putting his whole heart into everything. Loving deeply, caring endlessly, and finding joy in the little things. He never really knew how to do things halfway, and perhaps that's what makes him so special. ❤️",
       button: "And then?",
     },
     {
