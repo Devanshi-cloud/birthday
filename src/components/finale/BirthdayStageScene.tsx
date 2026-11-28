@@ -91,7 +91,7 @@ export function BirthdayStageScene({
               {/* Foto utama dalam bingkai */}
               <div className="anim-pop-in absolute left-1/2 top-[23%] w-[17%] -translate-x-1/2 rounded-md bg-gold-300 p-[1.2%] shadow-lg ring-2 ring-ink/60" style={{ animationDelay: "0.3s" }}>
                 <div className="aspect-[4/5] overflow-hidden rounded-sm">
-                  <PhotoImage asset={photoAssets.birthday} alt="Foto Nindy" variant={3} sizes="200px" />
+                  <PhotoImage asset={photoAssets.birthday} alt="Photo of Prashant" variant={3} sizes="200px" />
                 </div>
               </div>
             </>
@@ -137,7 +137,7 @@ export function BirthdayStageScene({
             className="min-h-11 rounded-full bg-white/90 px-5 font-bold text-ink"
             data-testid="skip-curtain"
           >
-            Lewati animasi
+            Skip animation
           </button>
         )}
 
@@ -163,7 +163,7 @@ export function BirthdayStageScene({
 
         {step === "celebrating" && (
           <p className="anim-pop-in font-hand text-4xl font-bold text-gold-200" role="status">
-            Yeay! 🎉
+            Hooray! 🎉
           </p>
         )}
 

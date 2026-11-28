@@ -39,7 +39,7 @@ export function Dialog({
   size = "md",
   backdrop = "soft",
   panelClassName = "",
-  closeLabel = "Tutup",
+  closeLabel = "Close",
 }: DialogProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const titleId = useId();

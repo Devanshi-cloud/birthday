@@ -55,7 +55,7 @@ export function UnlockSequence({ onDone, reducedMotion }: { onDone: () => void; 
 
   return (
     <div className="fixed inset-0 z-40 flex flex-col items-center justify-center overflow-hidden bg-navy-950/60 backdrop-blur-[2px] anim-fade-in" role="status" aria-live="polite">
-      <p className="sr-only-text">{reached("open") ? "Gembok terbuka. Gerbang terbuka." : "Kunci emas sedang membuka gembok…"}</p>
+      <p className="sr-only-text">{reached("open") ? "The lock is open. The gate is open." : "The golden key is unlocking the gate…"}</p>
 
       <div
         className="relative flex h-[min(70dvh,520px)] w-[min(92vw,460px)] items-center justify-center"

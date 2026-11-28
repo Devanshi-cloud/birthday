@@ -17,7 +17,7 @@ const run = (actions: ProgressAction[], from: ProgressState = initialProgress) =
 const toWorld: ProgressAction[] = [
   { type: "START_STORY" },
   { type: "STORY_DONE" },
-  { type: "SUBMIT_CODE", code: "281100" },
+  { type: "SUBMIT_CODE", code: "111202" },
   { type: "UNLOCK_DONE" },
   { type: "ENTER_WORLD" },
 ];
@@ -33,15 +33,15 @@ const fullWorld: ProgressAction[] = [
 ];
 
 describe("kode rahasia", () => {
-  it("menerima 281100 termasuk angka nol", () => {
-    expect(isCodeCorrect("281100")).toBe(true);
-    expect(sanitizeCode("28-11-00")).toBe("281100");
-    expect(sanitizeCode("2811000999")).toBe("281100");
+  it("menerima 111202 termasuk angka nol", () => {
+    expect(isCodeCorrect("111202")).toBe(true);
+    expect(sanitizeCode("11-12-02")).toBe("111202");
+    expect(sanitizeCode("1112020999")).toBe("111202");
   });
 
   it("menolak kode yang kehilangan nol atau salah", () => {
-    expect(isCodeCorrect("2811")).toBe(false);
-    expect(isCodeCorrect("281101")).toBe(false);
+    expect(isCodeCorrect("1112")).toBe(false);
+    expect(isCodeCorrect("111201")).toBe(false);
     expect(isCodeCorrect("")).toBe(false);
   });
 
@@ -57,7 +57,7 @@ describe("alur progres", () => {
   });
 
   it("mengabaikan aksi yang melompati tahap", () => {
-    const s = run([{ type: "ENTER_WORLD" }, { type: "SUBMIT_CODE", code: "281100" }]);
+    const s = run([{ type: "ENTER_WORLD" }, { type: "SUBMIT_CODE", code: "111202" }]);
     expect(s.stage).toBe("intro");
   });
 

@@ -48,6 +48,7 @@ test.describe("layout responsif", () => {
 
   for (const size of SIZES) {
     test(`${size.width}x${size.height}`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
       await page.setViewportSize(size);
       const tag = `${size.width}x${size.height}`;
       const shot = (name: string) => page.screenshot({ path: `test-results/screens/${tag}-${name}.png` });
@@ -56,11 +57,11 @@ test.describe("layout responsif", () => {
       await page.waitForTimeout(400);
       await noHorizontalScroll(page);
       await shot("1-intro");
-      await page.getByRole("button", { name: "Ikuti ombaknya" }).click();
+      await page.getByRole("button", { name: "Follow the waves" }).click();
       await page.waitForTimeout(2200);
       await shot("2-gate");
       await page.getByTestId("start-story").click();
-      await page.getByText("Tampilkan semua").click();
+      await page.getByTestId("story-next").click();
       await shot("3-story");
       await noHorizontalScroll(page);
 
@@ -86,8 +87,8 @@ test.describe("layout responsif", () => {
       await page.getByTestId("final-letter").click();
       const close = page.getByTestId("letter-close");
       await expect(close).toBeInViewport();
-      await page.getByText(/yang sengaja bikin kamu hitung-hitungan/).scrollIntoViewIfNeeded();
-      await expect(page.getByText(/yang sengaja bikin kamu hitung-hitungan/)).toBeInViewport();
+      await page.getByText(/Yours, forever/).scrollIntoViewIfNeeded();
+      await expect(page.getByText(/Yours, forever/)).toBeInViewport();
       await expect(close).toBeInViewport();
       await shot("10-letter");
     });

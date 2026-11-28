@@ -21,7 +21,7 @@ export function PhotoReveal({ photoId, onClose }: { photoId: PhotoId; onClose: (
       size="sm"
       footer={
         <Button onClick={onClose} data-autofocus data-testid="photo-close">
-          Simpan ke album
+          Save to album
         </Button>
       }
     >
@@ -39,7 +39,7 @@ export function PhotoReveal({ photoId, onClose }: { photoId: PhotoId; onClose: (
           <PhotoImage asset={photoAssets[photoId]} alt={photo.alt} variant={VARIANT[photoId]} priority />
         </PolaroidFrame>
         <p role="status" className="text-sm font-semibold text-ink-soft">
-          Foto masuk ke album kenangan.
+          Photo added to your memory album. ❤️
         </p>
       </div>
     </Dialog>

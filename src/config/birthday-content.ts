@@ -1,29 +1,24 @@
-/**
- * SEMUA TEKS YANG BISA DIEDIT ADA DI SINI.
- * Ganti nama, tanggal, cerita, petunjuk, soal, caption, surat, dan ucapan
- * tanpa perlu menyentuh komponen.
- */
 import type { PhotoId, QuizId } from "@/types/progress";
 
 export const people = {
-  recipientFullName: "Nindy Kumala Sari",
-  recipientNickname: "Nindy",
-  sender: "Arin",
-  birthdayLabel: "28 November",
-  worldName: "Lemorin",
+  recipientFullName: "Prashant",
+  recipientNickname: "Prashant",
+  sender: "Devanshi",
+  birthdayLabel: "11 December",
+  worldName: "our world",
 } as const;
 
-/** Kode puzzle. Selalu string supaya angka nol di depan/belakang tetap aman. */
-export const secretCode = "281100";
+/** Puzzle code: day, month, and the final two digits of the year. */
+export const secretCode = "111202";
 
 export const intro = {
-  darkLine: "Psst… ada sesuatu yang menunggumu di seberang sana.",
-  followButton: "Ikuti ombaknya",
+  darkLine: "Psst… there’s something waiting for you across the shore.",
+  followButton: "Follow the waves",
   gateLines: [
-    "Tempat ini disiapkan untuk satu orang.",
-    "Kalau kamu merasa orangnya… coba pecahkan rahasianya.",
+    "This place was made for one special person.",
+    "If you think that might be you… solve the little mystery.",
   ],
-  gateButton: "Pecahkan rahasianya",
+  gateButton: "Solve the mystery",
 } as const;
 
 export type StoryBeat =
@@ -31,105 +26,87 @@ export type StoryBeat =
   | {
       kind: "choice";
       text: string;
-      choices: { label: string; response: string }[];
+      choices: { label: string; response: string; restart?: boolean }[];
       continueButton: string;
     }
   | { kind: "text"; text: string; button: string }
   | { kind: "question"; question: string; instruction: string; button: string };
 
 export const story: { title: string; beats: StoryBeat[] } = {
-  title: "Siapa pemilik kunci ini?",
+  title: "A little story about you",
   beats: [
     {
       kind: "grow",
-      text: "Pada suatu hari, sebuah keluarga kecil menyambut seseorang yang kelak tumbuh tinggi… sampai teman-temannya harus sedikit mendongak kalau ngobrol dengannya.",
-      button: "Kayaknya aku kenal…",
+      text: "Once upon a time, a little family welcomed someone who would grow up to become someone's favourite person, their biggest comfort, and the reason behind countless smiles.",
+      button: "Aww, keep going",
     },
     {
       kind: "choice",
-      text: "Anaknya cantik. Baik hati juga. Walaupun kadang, cara ngomongnya bikin orang mikir: ini dia marah… atau memang begini nadanya?",
+      text: "Hmm? He's handsome, thoughtful, and has a heart full of ambition. He gets so caught up in his work, always busy building something and chasing his dreams. Sometimes you wonder how one person can have so much on his plate and still make someone feel so special. ❤️",
       choices: [
-        { label: "Memang begitu orangnya 😭", response: "Tenang, kami sudah mulai terbiasa kok." },
-        { label: "Namanya juga tegas 💅", response: "Baik, Bu. Tegas. Dicatat." },
+        { label: "He loves taking pictures. ❤️", response: "That’s right. He always knows how to capture a moment." },
+        { label: "He loves going parachute gliding. 🪂", response: "That brings back an unpleasant memory for him. Let’s start again.", restart: true },
       ],
-      continueButton: "Lanjut ceritanya",
+      continueButton: "Keep going",
     },
     {
       kind: "text",
-      text: "Dia tumbuh, belajar tentang jalan dan jembatan, lalu ikut bekerja di dunia yang menghubungkan satu tempat dengan tempat lainnya.",
-      button: "Terus?",
+      text: "He grew up with dreams of his own, building little ventures and chasing ideas along the way. I admire how he puts his heart into everything he does. And somewhere along his journey, he became my favourite person to cheer for. ❤️",
+      button: "And then?",
     },
     {
       kind: "text",
-      text: "Namun, sebelum semua perjalanan itu dimulai, ada satu hari ketika kehadirannya membawa harapan dan kebahagiaan baru untuk keluarganya.",
-      button: "Hari apa itu?",
+      text: "But before all those adventures began, there was one special day when he came into this world, bringing new joy and happiness to his family. ❤️",
+      button: "What was the day?",
     },
     {
       kind: "question",
-      question: "Pada tanggal berapa perjalanan si perempuan tinggi ini dimulai?",
-      instruction: "Susun tanggal, bulan, dan dua angka terakhir tahunnya. Enam angka itu adalah kuncimu.",
-      button: "Masukkan kuncinya",
+      question: "What was the date he came into this world?",
+      instruction: "Enter the day, month, and last two digits of the year. Six little numbers are your key.",
+      button: "Enter the key",
     },
   ],
 };
 
 export const codeScreen = {
-  title: "Gerbang rahasia",
-  format: "Tanggal · Bulan · Tahun (dua angka terakhir)",
-  label: "Kode rahasia enam angka",
-  submit: "Buka gerbang",
-  wrong: [
-    "Hmm… kuncinya belum cocok.",
-    "Coba ingat ulang tahun orang paling tinggi di cerita tadi.",
-  ],
-  incomplete: "Kuncinya butuh enam angka, ya.",
-  hintsTitle: "Butuh petunjuk?",
-  skip: "Lewati animasi",
+  title: "The secret gate",
+  format: "Day · Month · Year (last two digits)",
+  label: "Six-digit secret code",
+  submit: "Open the gate",
+  wrong: ["Hmm… that key doesn’t quite fit.", "Think of the birthday in the story and try again."],
+  incomplete: "Your key needs all six digits.",
+  hintsTitle: "Need a hint?",
+  skip: "Skip animation",
 };
 
 export interface Hint {
   id: string;
-  position: "Awal" | "Tengah" | "Akhir";
+  position: "Start" | "Middle" | "End";
   text: string;
   reveal: string;
 }
 
 export const hints: Hint[] = [
-  {
-    id: "day",
-    position: "Awal",
-    text: "Empat minggu penuh. Kalau dihitung dalam hari, berapa?",
-    reveal: "28",
-  },
-  {
-    id: "month",
-    position: "Tengah",
-    text: "Sebulan sebelum Desember. Bulan ketika tokoh utama kita lahir.",
-    reveal: "11",
-  },
-  {
-    id: "year",
-    position: "Akhir",
-    text: "Tahun kelahirannya 2000. Ambil dua angka paling belakang.",
-    reveal: "00",
-  },
+  { id: "day", position: "Start", text: "His birthday comes 21 days before New Year's Day. What date is 21 days before January 1?", reveal: "11" },
+  { id: "month", position: "Middle", text: "His birthday month comes two months before his girlfriend's. Which month is two months before February?", reveal: "12" },
+  { id: "year", position: "End", text: "He's turning 24 in 2026. What year was he born? Take the last two digits.", reveal: "02" },
 ];
 
 export const welcome = {
-  title: `Selamat datang di dunia ${people.worldName}, ${people.recipientNickname}.`,
+  title: "Welcome to our world, Prashant.",
   lines: [
-    "Hari ini kamu nggak perlu mengejar deadline.",
-    "Cukup ikuti jalannya. Ada beberapa hal kecil yang sengaja ditinggalkan untukmu.",
+    "Today, no deadlines to chase, no work to worry about.",
+    "Just follow the path. I've left a few little surprises along the way, each one with a piece of us in it. ❤️",
   ],
-  button: "Mulai jalan-jalan",
+  button: "Time to explore! 🗺️",
 };
 
 export const tutorial = {
-  title: "Cara jalan-jalan",
-  keyboard: "Pakai ← → atau A / D buat jalan. Tekan E atau Enter kalau sudah dekat sesuatu yang bercahaya.",
-  touch: "Tekan-tahan tombol panah buat jalan. Tombol aksi muncul kalau kamu dekat sesuatu.",
-  easy: "Kesulitan jalan? Nyalakan “Navigasi mudah” di pojok atas.",
-  button: "Oke, paham",
+  title: "Time to explore! 🗺️",
+  keyboard: "Use ← → or A / D to move around. Press E or Enter when you're near something glowing.",
+  touch: "Press and hold the arrow buttons to move. The action button appears when you're nearby.",
+  easy: "Having trouble finding your way? Turn on “Easy Navigation” in the top corner.",
+  button: "Got it",
 };
 
 export interface QuizContent {
@@ -151,40 +128,33 @@ export const quizzes: Record<QuizId, QuizContent> = {
   distance: {
     id: "distance",
     speaker: "sign",
-    title: "Sebentar, Bu Engineer. Ada hitungan kecil dulu.",
+    title: "A little calculation before you go",
     intro: [],
-    question:
-      "Dari gerbang ke jembatan jaraknya 120 meter. Dari jembatan ke taman hadiah 180 meter. Kalau mengikuti jalur ini, berapa total jarak yang ditempuh?",
+    question: "The gate is 120 metres from the bridge, and the bridge is 180 metres from the garden. How far will you travel along this path?",
     options: [260, 300, 320],
-    unit: "meter",
+    unit: "metres",
     answer: 300,
-    wrong: "Coba jumlahkan dua ruas jalannya dulu. Tenang, ini nggak masuk laporan proyek kok.",
-    extraHelp: "Bantuan: 120 + 180. Puluhan dulu: 20 + 80 = 100. Ratusan: 100 + 100 = 200. Totalnya?",
-    success: ["Betul! 300 meter.", "Jalan menuju hadiah dinyatakan layak dilalui."],
-    successButton: "Lanjut, seberangi jembatan",
+    wrong: "Add the two parts of the path together. Don’t worry, this won’t go on a work report.",
+    extraHelp: "Hint: 120 + 180. First, 20 + 80 = 100. Then 100 + 100 = 200. What’s the total?",
+    success: ["That’s right! 300 metres.", "The path to your surprise is officially open."],
+    successButton: "Cross the bridge",
   },
   multiplication: {
     id: "multiplication",
     speaker: "crab",
-    title: "Penjaga jalan",
-    intro: ["Aku penjaga jalan ini.", "Syarat lewatnya gampang. Katanya kamu jago hitung, ya?"],
+    title: "The path guardian",
+    intro: ["I’m the guardian of this path.", "The rule is simple. I hear you’re good at maths?"],
     question: "7 × 8 = …?",
     options: [54, 56, 64],
     answer: 56,
-    wrong: "Petunjuk: 7 × 4 itu 28. Nah, tinggal dua kali lipatnya.",
-    extraHelp: "Bantuan: 28 + 28. Delapan tambah delapan itu 16, jadi angka belakangnya 6.",
-    success: [
-      "56! Oke, silakan lewat.",
-      "Aku cuma mau memastikan hadiah ini diterima orang yang tepat.",
-    ],
-    successButton: "Makasih, Kepiting!",
+    wrong: "Hint: 7 × 4 is 28. Now just double it.",
+    extraHelp: "Hint: 28 + 28. Eight plus eight is 16, so the last digit is 6.",
+    success: ["56! All right, you may pass.", "I just wanted to make sure the surprise reached the right person."],
+    successButton: "Thanks, little crab!",
   },
 };
 
-export const crabNotReady = [
-  "Eh, sebentar.",
-  "Tadi ada yang berkilau di dekat bunga, lho. Lihat dulu, gih. Aku tunggu di sini.",
-];
+export const crabNotReady = ["Oh, wait a second.", "Something sparkly was near the flowers. Go have a look — I’ll wait here."];
 
 export interface PhotoContent {
   id: PhotoId;
@@ -196,98 +166,95 @@ export interface PhotoContent {
 export const photos: Record<PhotoId, PhotoContent> = {
   "photo-1": {
     id: "photo-1",
-    title: "Kenangan pertama",
-    caption: ["Oh, ternyata ada kamu di sini.", "Cantik juga. Oke, kali ini nggak dibantah."],
-    alt: "Foto Nindy",
+    title: "Little Prashant",
+    caption: ["A little glimpse of the boy who grew up to become my favourite person."],
+    alt: "A childhood photo collage of Prashant"
   },
   "photo-2": {
     id: "photo-2",
-    title: "Kenangan dekat bangku",
-    caption: ["Di antara hari-hari yang sibuk, semoga selalu ada waktu buat ketawa seperti ini."],
-    alt: "Foto Nindy sedang tertawa",
+    title: "That little sparkle",
+    caption: ["I hope you never lose that little sparkle in your eyes, no matter where life takes you."],
+    alt: "A portrait photo of Prashant"
   },
   "photo-3": {
     id: "photo-3",
-    title: "Kenangan dekat lampu taman",
+    title: "Adventures ahead",
     caption: [
-      "Simpan yang ini juga.",
-      "Buat pengingat kalau hidup bukan cuma soal kerjaan dan hal-hal yang harus selesai.",
+      "Here’s to all the little adventures we haven’t had yet, the memories we haven’t made, and all the ordinary days that will become special just because we shared them.",
     ],
-    alt: "Foto Nindy",
+    alt: "A photo of two drinks shared together at a cafe"
   },
 };
 
-export const photoOneHint = "Katanya ada sesuatu yang berkilau di dekat bunga. Coba lihat lebih dekat…";
+export const photoOneHint = "There’s something sparkling near the flowers. Take a closer look…";
 
 export const letter = {
-  greeting: "Hai, Nindy.",
+  greeting: "To my love,❤️",
   paragraphs: [
-    "Kalau kamu sudah sampai di sini, berarti kamu berhasil melewati gerbang rahasia, menghitung jalan, dan menjawab perkalian yang sebenarnya nggak perlu-perlu amat itu. Makasih sudah mau mengikuti keisenganku 😭",
-    "Aku cuma mau bilang, senang bisa kenal dan berteman sama kamu. Sama kamu yang tinggi, cantik, kadang sedikit ketus, tapi baik hatinya tetap kelihatan.",
-    "Semoga di tengah kerjaan dan semua hal yang lagi kamu usahakan, kamu juga punya waktu buat diri sendiri. Buat istirahat, makan enak, jalan-jalan, dan menikmati hal kecil yang bikin kamu senang.",
-    "Kamu nggak harus selalu kuat atau punya jawaban untuk semuanya. Kalau capek, semoga ada tempat pulang dan orang-orang yang bisa kamu ajak cerita.",
-    "Terima kasih sudah jadi temanku. Semoga banyak hal baik menemui kamu di umur yang baru ini.",
+    "I want you to know how blessed I feel to have you in my life. More than anything, I wish to see you happy, at peace, and fulfilled in everything you do. I want to be the person you can turn to when the world feels heavy, when nothing makes sense, or when you just need someone to listen.",
+    "I want to keep discovering new sides of you and understand you in ways no one else does. Your trust and loyalty mean more to me than I can ever explain, and I'll always cherish them.",
+    "Sometimes I wonder, how did someone I once just talked to become my favourite person, my comfort, and such a beautiful part of my everyday life?",
+    "You came into my life so unexpectedly, and yet loving you feels like the most natural thing in the world.",
+    "I love the little things about you: your voice, your laughter, the way you talk, your little habits, even the things you probably don't realise I notice. Somehow, they've all found a special place in my heart.",
+    "Sometimes I scroll through our old conversations and smile, wondering how I got so lucky to find someone like you. You bring me joy in the simplest ways, and even ordinary moments feel special when you're in them.",
+    "I don't need perfect days or grand gestures. I just want more moments with you: more random conversations, more laughter, more adventures, and more memories we can look back on someday.",
+    "I'm so proud of who you are and everything you're working towards. I hope I can keep cheering you on, standing beside you, and reminding you how deeply you're loved.",
+    "If I could choose again, I'd still choose you. In every version of life, through every unexpected turn, I'd want our paths to find each other.",
+    "I love you, more than these words could ever hold.",
   ],
-  signature: "Dari Arin, yang sengaja bikin kamu hitung-hitungan dulu sebelum dapat hadiah 🤍",
-  saveButton: "Simpan surat & lanjut jalan",
-  closeButton: "Tutup surat",
+  signature: "Yours, forever 🤍\nDevanshi",
+  saveButton: "Save the letter & keep exploring",
+  closeButton: "Close the letter",
 };
 
 export const stageContent = {
-  arriveLines: ["Oke, satu tempat terakhir.", "Yang ini nggak ada hitungannya. Janji."],
-  openButton: "Buka kejutannya",
-  headline: `Happy Birthday, ${people.recipientFullName}!`,
+  arriveLines: ["All right, one last stop.", "No more calculations this time. Promise."],
+  openButton: "Open your surprise",
+  headline: `Happy Birthday, My Love! 🎂🤍`,
   date: people.birthdayLabel,
-  wishLines: [
-    "Sebelum lilinnya padam, buat satu harapan dulu.",
-    "Nggak perlu ditulis. Simpan saja dalam hati.",
-  ],
-  wishButton: "Sudah, aku siap",
-  blowLine: "Sekarang tiup lilinnya…",
-  holdButton: "Tiup lilin",
-  holdHint: "Tekan dan tahan sekitar dua detik",
-  clickAlternative: "Padamkan lilin (sekali klik)",
+  wishLines: ["Before the candles go out, make a wish.", "You don’t have to say it out loud. Keep it in your heart."],
+  wishButton: "I’m ready",
+  blowLine: "Now blow out the candles…",
+  holdButton: "Blow out the candles",
+  holdHint: "Press and hold for about two seconds",
+  clickAlternative: "Blow out the candles (tap once)",
 };
 
 export const finalMessage = {
-  opening: "Selamat ulang tahun, Ninnnyddyyy! 🎂🤍",
+  opening: "Happy Birthday, My Love! 🎂🤍",
   paragraphs: [
-    "Terima kasih sudah lahir ke dunia ini dan sudah menjalani hidup dengan baik, sampai hari ini.",
-    "Semoga langkahmu selalu diiringi kebaikan, hatimu punya banyak alasan untuk bahagia, dan hal-hal yang sedang kamu usahakan pelan-pelan menemukan jalannya.",
-    "Sehat-sehat, ya. Banyak ketawa, makan yang enak, dan jangan lupa kasih waktu buat diri sendiri.",
+    "Thank you for being born and for making your way through life so beautifully.",
+    "May every step you take bring you something good, may your heart always find reasons to be happy, and may everything you're working towards slowly fall into place.",
+    "Stay healthy, keep laughing, eat lots of good food, and don't forget to make time for yourself.",
   ],
-  love: "Lovee sekebonnn 🌷🌻🌹🌼",
-  signature: "— Arin",
-  showAll: "Tampilkan semua",
-  buttons: {
-    album: "Lihat semua foto",
-    letter: "Baca surat lagi",
-    restart: "Main dari awal",
-  },
+  love: "Stay Blessed baby! 🌷🌻🌹🌼",
+  signature: "— Devanshi",
+  showAll: "Show everything",
+  buttons: { album: "See all the photos", letter: "Read the letter again", restart: "Start from the beginning" },
   restartConfirm: {
-    title: "Main dari awal?",
-    body: "Semua progres (foto yang ditemukan, kuis, surat) akan dihapus dari perangkat ini.",
-    confirm: "Iya, ulang dari awal",
-    cancel: "Nggak jadi",
+    title: "Start from the beginning?",
+    body: "All progress (found photos, quizzes, and the letter) will be cleared from this device.",
+    confirm: "Yes, start over",
+    cancel: "Never mind",
   },
 };
 
 export const resume = {
-  title: "Eh, kamu sudah pernah ke sini.",
-  body: "Mau lanjut dari tempat terakhir, atau mulai lagi dari pantai?",
-  continueButton: "Lanjutkan perjalanan",
-  restartButton: "Mulai lagi",
+  title: "You’ve been here before.",
+  body: "Would you like to pick up where you left off, or start again at the beach?",
+  continueButton: "Continue the journey",
+  restartButton: "Start again",
 };
 
 export const worldText = {
   album: "Album",
-  albumTitle: "Album kenangan",
-  albumEmpty: "Belum ada foto. Jalan-jalan dulu, yuk.",
-  easyModeOn: "Navigasi mudah: nyala",
-  easyModeOff: "Navigasi mudah",
-  nextLocation: "Ke lokasi berikutnya",
-  memoryProgress: (n: number, total: number) => `Kenangan ditemukan: ${n}/${total}`,
-  barrierBridge: "Jembatannya belum turun. Baca papan proyek dulu.",
-  barrierCrab: "Kepiting penjaga masih menghalangi jalan.",
-  barrierStage: "Jalan ke depan masih tertutup. Kumpulkan kenangan di taman dulu.",
+  albumTitle: "Memory album",
+  albumEmpty: "No photos yet. Let’s explore first.",
+  easyModeOn: "Easy Navigation: on",
+  easyModeOff: "Easy Navigation",
+  nextLocation: "Next location",
+  memoryProgress: (n: number, total: number) => `Memories found: ${n}/${total}`,
+  barrierBridge: "The bridge is still up. Read the project board first.",
+  barrierCrab: "The path guardian crab is still in the way.",
+  barrierStage: "The path ahead is still closed. Find the garden memories first.",
 };

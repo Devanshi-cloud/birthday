@@ -85,7 +85,7 @@ export function CandleInteraction({
       <div
         ref={meterRef}
         role="progressbar"
-        aria-label="Progres meniup lilin"
+        aria-label="Candle-blowing progress"
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={0}

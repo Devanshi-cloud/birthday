@@ -17,9 +17,9 @@ function DistanceDiagram() {
       <path d="M20 70 Q90 40 150 66" fill="none" stroke="#ffffff" strokeWidth="2.5" strokeDasharray="8 8" />
       <path d="M150 66 Q230 92 300 60" fill="none" stroke="#ffffff" strokeWidth="2.5" strokeDasharray="8 8" />
       {[
-        [20, 70, "Gerbang", C.lilac],
-        [150, 66, "Jembatan", C.wood],
-        [300, 60, "Taman hadiah", C.rose],
+        [20, 70, "Gate", C.lilac],
+        [150, 66, "Bridge", C.wood],
+        [300, 60, "Gift garden", C.rose],
       ].map(([x, y, label, color]) => (
         <g key={label as string}>
           <circle cx={x as number} cy={y as number} r="9" fill={color as string} stroke={C.ink} strokeWidth="2.5" />
@@ -131,7 +131,7 @@ export function QuizDialog({
         <div role="status" aria-live="polite" className="flex flex-col gap-2">
           {!solved && wrongAnswers.length > 0 && (
             <p key={wrongAnswers.length} className="anim-fade-up rounded-2xl bg-peach-100 px-4 py-3 text-ink">
-              <strong className="mr-1">Belum tepat.</strong>
+              <strong className="mr-1">Not quite.</strong>
               {quiz.wrong}
             </p>
           )}

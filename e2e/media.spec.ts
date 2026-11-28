@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("audio", () => {
-  test("AudioContext aktif setelah tap pertama, Spotify dimuat dari kartu", async ({ page }) => {
+  test("AudioContext activates after the first tap, and Devanshi's song is available in the sound card", async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
     // Catat setiap AudioContext yang dibuat aplikasi.
@@ -25,8 +25,8 @@ test.describe("audio", () => {
       expect(await page.evaluate(() => (window as unknown as { __ctxs: AudioContext[] }).__ctxs.length)).toBe(0);
     }
 
-    await page.getByRole("button", { name: "Ikuti ombaknya" }).tap().catch(() =>
-      page.getByRole("button", { name: "Ikuti ombaknya" }).click(),
+    await page.getByRole("button", { name: "Follow the waves" }).tap().catch(() =>
+      page.getByRole("button", { name: "Follow the waves" }).click(),
     );
     if (hasWebAudio) {
       await expect
@@ -36,13 +36,12 @@ test.describe("audio", () => {
       test.info().annotations.push({ type: "catatan", description: "Browser ini tanpa Web Audio; hanya dicek tidak crash." });
     }
 
-    // Kartu suara & musik.
+    // The local song stays loaded as the sound card closes.
     await page.getByTestId("sound-card-toggle").click();
-    await page.getByTestId("spotify-load").click();
-    await expect(page.locator('iframe[src*="open.spotify.com/embed/track/6cnhP7JmTV1CHJJEonNC4b"]')).toHaveCount(1);
+    await expect(page.getByText("Song from Devanshi", { exact: true })).toBeVisible();
+    await expect(page.locator('audio[src="/audio/devanshi-song.mp3"]')).toHaveCount(1);
     await page.keyboard.press("Escape");
-    // Kartu tertutup tapi pemutar tetap terpasang (lagu tidak berhenti).
-    await expect(page.locator('iframe[src*="open.spotify.com"]')).toHaveCount(1);
+    await expect(page.locator('audio[src="/audio/devanshi-song.mp3"]')).toHaveCount(1);
     expect(errors).toEqual([]);
   });
 });
@@ -70,8 +69,8 @@ test.describe("foto", () => {
     await page.goto("/");
     await page.getByTestId("resume-continue").click();
     await page.getByTestId("open-album").click();
-    for (const n of ["01", "02", "03"]) {
-      const img = page.locator(`[role=dialog] img[src$="/images/photos/nindy-${n}.jpg"]`).first();
+    for (const path of ["prashant-childhood.jpeg", "prashant-portrait.jpeg", "shared-coffee.jpeg"]) {
+      const img = page.locator(`[role=dialog] img[src$="/images/photos/${path}"]`).first();
       await expect(img).toHaveClass(/opacity-100/, { timeout: 2000 });
       expect(await img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
     }
