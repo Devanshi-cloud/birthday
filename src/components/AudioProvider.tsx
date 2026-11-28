@@ -8,9 +8,19 @@ interface AudioApi {
   play: (name: SfxName) => void;
   setMusic: (name: MusicName | null) => void;
   setAmbience: (name: AmbienceName | null) => void;
+  setExternalMusic: (on: boolean) => void;
 }
 
-const noop: AudioApi = { play: () => undefined, setMusic: () => undefined, setAmbience: () => undefined };
+const noop: AudioApi = {
+  play: () => undefined,
+  setMusic: () => undefined,
+  setAmbience: () => undefined,
+  setExternalMusic: () => undefined,
+};
+
+// Browser HP hanya mengizinkan audio di event yang dihitung sebagai "aktivasi pengguna":
+// pointerup/touchend/click/keydown (pointerdown dari sentuhan TIDAK dihitung).
+const UNLOCK_EVENTS = ["pointerdown", "pointerup", "touchend", "click", "keydown"] as const;
 const AudioContextReact = createContext<AudioApi>(noop);
 
 export function useAudio(): AudioApi {
@@ -29,12 +39,10 @@ export function AudioProvider({ enabled, children }: { enabled: boolean; childre
     engineRef.current = engine;
     const unlock = () => engine.unlock();
     const onVisibility = () => engine.setHidden(document.visibilityState === "hidden");
-    window.addEventListener("pointerdown", unlock, { capture: true });
-    window.addEventListener("keydown", unlock, { capture: true });
+    for (const ev of UNLOCK_EVENTS) window.addEventListener(ev, unlock, { capture: true, passive: true });
     document.addEventListener("visibilitychange", onVisibility);
     return () => {
-      window.removeEventListener("pointerdown", unlock, { capture: true });
-      window.removeEventListener("keydown", unlock, { capture: true });
+      for (const ev of UNLOCK_EVENTS) window.removeEventListener(ev, unlock, { capture: true });
       document.removeEventListener("visibilitychange", onVisibility);
       engine.dispose();
       engineRef.current = null;
@@ -50,6 +58,7 @@ export function AudioProvider({ enabled, children }: { enabled: boolean; childre
       play: (name) => engineRef.current?.play(name),
       setMusic: (name) => engineRef.current?.setMusic(name),
       setAmbience: (name) => engineRef.current?.setAmbience(name),
+      setExternalMusic: (on) => engineRef.current?.setExternalMusic(on),
     }),
     [],
   );

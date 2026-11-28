@@ -19,8 +19,9 @@ import {
   type StoppableSound,
 } from "./synth";
 
-const MASTER_VOLUME = 0.7;
-const VOLUMES = { music: 0.55, ambience: 0.45, sfx: 0.8 } as const;
+const MASTER_VOLUME = 0.9;
+// Speaker HP kecil: SFX & musik sengaja dibuat cukup terdengar, tetap tanpa clipping.
+const VOLUMES = { music: 1.3, ambience: 0.6, sfx: 1.8 } as const;
 const SFX_MIN_GAP_MS = 110;
 const FADE_SEC = 1.2;
 
@@ -30,6 +31,50 @@ function getAudioContextCtor(): AudioContextCtor | null {
   if (typeof window === "undefined") return null;
   const w = window as Window & { webkitAudioContext?: AudioContextCtor };
   return window.AudioContext ?? w.webkitAudioContext ?? null;
+}
+
+/**
+ * iPhone: secara default Web Audio ikut bisu saat saklar senyap aktif.
+ * - Safari 16.4+: `navigator.audioSession.type = "playback"` (seperti aplikasi musik).
+ * - iOS lama / in-app browser tanpa API itu: memutar <audio> hening di dalam gesture
+ *   memindahkan sesi audio ke mode playback.
+ * Mengembalikan true jika API audioSession tersedia.
+ */
+function preferPlaybackSession(): boolean {
+  try {
+    const nav = navigator as Navigator & { audioSession?: { type: string } };
+    if (nav.audioSession) {
+      nav.audioSession.type = "playback";
+      return true;
+    }
+  } catch {
+    /* tidak didukung — abaikan */
+  }
+  return false;
+}
+
+/** WAV hening 0,05 detik (8 kHz, 8-bit) sebagai data URI. */
+function silentWavDataUri(): string {
+  const samples = 400;
+  const bytes = new Uint8Array(44 + samples);
+  const view = new DataView(bytes.buffer);
+  const text = (o: number, str: string) => [...str].forEach((c, i) => view.setUint8(o + i, c.charCodeAt(0)));
+  text(0, "RIFF");
+  view.setUint32(4, 36 + samples, true);
+  text(8, "WAVEfmt ");
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true); // PCM
+  view.setUint16(22, 1, true); // mono
+  view.setUint32(24, 8000, true);
+  view.setUint32(28, 8000, true);
+  view.setUint16(32, 1, true);
+  view.setUint16(34, 8, true);
+  text(36, "data");
+  view.setUint32(40, samples, true);
+  bytes.fill(128, 44);
+  let bin = "";
+  bytes.forEach((b) => (bin += String.fromCharCode(b)));
+  return `data:audio/wav;base64,${btoa(bin)}`;
 }
 
 export class AudioEngine {
@@ -44,12 +89,27 @@ export class AudioEngine {
   private ambience: { name: AmbienceName; sound: StoppableSound } | null = null;
   private wantedMusic: MusicName | null = null;
   private wantedAmbience: AmbienceName | null = null;
+  /** true saat musik dari luar (Spotify) diputar: musik & ambience game dibisukan. */
+  private externalMusic = false;
   private disposed = false;
+  private sessionReady = false;
+  private silentEl: HTMLAudioElement | null = null;
 
   /** Harus dipanggil dari dalam handler interaksi pengguna. */
   unlock(): void {
     if (this.disposed) return;
     try {
+      if (!this.sessionReady) {
+        // Atur sesi audio SEBELUM AudioContext dibuat.
+        this.sessionReady = true;
+        if (!preferPlaybackSession()) {
+          const el = new Audio(silentWavDataUri());
+          el.setAttribute("playsinline", "");
+          el.preload = "auto";
+          this.silentEl = el;
+        }
+      }
+      if (this.silentEl?.paused) void this.silentEl.play().catch(() => undefined);
       if (!this.ctx) {
         const Ctor = getAudioContextCtor();
         if (!Ctor) return;
@@ -67,8 +127,17 @@ export class AudioEngine {
         this.master = master;
         this.buses = { music: bus(VOLUMES.music), ambience: bus(VOLUMES.ambience), sfx: bus(VOLUMES.sfx) };
       }
-      if (this.enabled && !this.hidden && this.ctx.state === "suspended") {
-        void this.ctx.resume().catch(() => undefined);
+      const ctx = this.ctx;
+      // Ulangi di setiap gesture sampai benar-benar "running": di layar sentuh, iOS tidak
+      // menganggap pointerdown sebagai gesture, jadi percobaan pertama bisa gagal.
+      // iOS juga memakai state "interrupted" (mis. setelah telepon masuk).
+      if (!this.hidden && ctx.state !== "running") {
+        void ctx.resume().catch(() => undefined);
+        // Buffer hening di dalam gesture "membuka" Web Audio di Safari lama.
+        const src = ctx.createBufferSource();
+        src.buffer = ctx.createBuffer(1, 1, 22050);
+        src.connect(ctx.destination);
+        src.start(0);
       }
       this.sync();
     } catch {
@@ -105,6 +174,12 @@ export class AudioEngine {
 
   setAmbience(name: AmbienceName | null): void {
     this.wantedAmbience = name;
+    this.sync();
+  }
+
+  /** Musik eksternal (Spotify) aktif → jangan menumpuk dengan musik game. */
+  setExternalMusic(on: boolean): void {
+    this.externalMusic = on;
     this.sync();
   }
 
@@ -148,6 +223,8 @@ export class AudioEngine {
     this.stopMusic(0);
     this.stopAmbience(0);
     const ctx = this.ctx;
+    this.silentEl?.pause();
+    this.silentEl = null;
     this.ctx = null;
     this.master = null;
     this.buses = null;
@@ -158,13 +235,15 @@ export class AudioEngine {
 
   private sync(): void {
     if (!this.ctx || !this.buses || !this.enabled) return;
-    if (this.music?.name !== this.wantedMusic) {
+    const music = this.externalMusic ? null : this.wantedMusic;
+    const ambience = this.externalMusic ? null : this.wantedAmbience;
+    if ((this.music?.name ?? null) !== music) {
       this.stopMusic(FADE_SEC);
-      if (this.wantedMusic) this.startMusic(this.wantedMusic);
+      if (music) this.startMusic(music);
     }
-    if (this.ambience?.name !== this.wantedAmbience) {
+    if ((this.ambience?.name ?? null) !== ambience) {
       this.stopAmbience(FADE_SEC);
-      if (this.wantedAmbience) this.startAmbience(this.wantedAmbience);
+      if (ambience) this.startAmbience(ambience);
     }
   }
 

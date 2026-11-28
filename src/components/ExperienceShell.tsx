@@ -10,7 +10,7 @@ import {
 import { clearProgress, loadProgress, saveProgress } from "@/lib/storage/progress-storage";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { AudioProvider, useAudio } from "./AudioProvider";
-import { AudioControls } from "./ui/AudioControls";
+import { SoundCard } from "./ui/SoundCard";
 import { ResumeDialog } from "./overlays/SimpleDialogs";
 import { IntroScene } from "./scenes/IntroScene";
 import { StoryScene } from "./scenes/StoryScene";
@@ -108,7 +108,7 @@ export function ExperienceShell() {
       <main className="min-h-dvh">
         {scene}
       </main>
-      <AudioControls
+      <SoundCard
         on={state.soundOn}
         dark={state.stage === "intro" || state.stage === "finale"}
         onToggle={() => dispatch({ type: "SET_SOUND", on: !state.soundOn })}

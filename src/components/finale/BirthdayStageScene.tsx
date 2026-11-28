@@ -13,6 +13,7 @@ import { PhotoImage } from "@/components/illustrations/PolaroidFrame";
 import { Balloon, BirthdayCake, BirthdayStage, Bunting, StringLights } from "@/components/illustrations/StageProps";
 import { C } from "@/components/illustrations/palette";
 import { LetterDialog } from "@/components/overlays/LetterDialog";
+import { preloadPhotos } from "@/lib/preload-photos";
 import { MemoryAlbum } from "@/components/overlays/MemoryAlbum";
 import { ConfirmDialog } from "@/components/overlays/SimpleDialogs";
 import { CandleInteraction } from "./CandleInteraction";
@@ -34,6 +35,8 @@ export function BirthdayStageScene({
   const stageRef = useRef<HTMLDivElement>(null);
   const [dialog, setDialog] = useState<FinaleDialog>(null);
   const audio = useAudio();
+
+  useEffect(() => preloadPhotos(), []);
 
   const opened = step !== "curtain";
   const revealed = step !== "curtain" && step !== "opening";

@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect } from "react";
+import { preloadPhotos } from "@/lib/preload-photos";
 import { welcome } from "@/config/birthday-content";
 import { Button } from "@/components/ui/Button";
 import { GardenBackground } from "@/components/illustrations/GardenBackground";
@@ -8,6 +10,7 @@ import { Sparkles } from "@/components/illustrations/Effects";
 
 /** Sambutan Lemorin setelah gerbang terbuka. */
 export function WelcomeScene({ onEnter }: { onEnter: () => void }) {
+  useEffect(() => preloadPhotos(), []);
   return (
     <section className="anim-fade-in relative isolate flex min-h-dvh flex-col items-center justify-end overflow-hidden px-4 pb-[max(1.25rem,var(--safe-bottom))] pt-[max(4.25rem,var(--safe-top))]">
       <GardenBackground className="-z-10" />

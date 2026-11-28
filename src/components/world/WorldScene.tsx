@@ -7,6 +7,7 @@ import { useAudio } from "@/components/AudioProvider";
 import { useCoarsePointer } from "@/hooks/useCoarsePointer";
 import { useWorldMovement, PLAYER_BOX } from "@/hooks/useWorldMovement";
 import { memoryCount, hasQuiz } from "@/lib/progression/progress-machine";
+import { preloadPhotos } from "@/lib/preload-photos";
 import { getBarrierMessage, getInteraction, getObjective } from "@/lib/progression/world-logic";
 import type { PhotoId, ProgressAction, ProgressState, QuizId } from "@/types/progress";
 import { CrabCharacter } from "@/components/illustrations/CrabCharacter";
@@ -74,6 +75,9 @@ export function WorldScene({
       hintTimer.current = window.setTimeout(() => setBarrierHint(null), 2600);
     },
   });
+
+  // Jika melanjutkan langsung ke dunia (resume), tetap preload foto.
+  useEffect(() => preloadPhotos(), []);
 
   useEffect(
     () => () => {

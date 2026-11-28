@@ -54,8 +54,12 @@ export function PhotoImage({
           alt={alt}
           fill
           sizes={sizes}
+          // Foto sudah kecil (< 300 KB) & di-preload: disajikan langsung dari CDN tanpa
+          // proses optimizer server, jadi tidak ada jeda transformasi di permintaan pertama.
+          unoptimized
           priority={priority}
-          className={`object-cover transition-opacity duration-500 ${status === "loaded" ? "opacity-100" : "opacity-0"}`}
+          loading={priority ? undefined : "eager"}
+          className={`object-cover transition-opacity duration-200 ${status === "loaded" ? "opacity-100" : "opacity-0"}`}
           onLoad={() => setStatus("loaded")}
           onError={() => setStatus("error")}
         />

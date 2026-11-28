@@ -25,7 +25,7 @@ npm run dev          # http://localhost:3000
 | `npm run typecheck` | Pemeriksaan TypeScript (strict) |
 | `npm run lint` | ESLint |
 | `npm test` | Tes unit (Vitest): state machine progres, logika dunia, penyimpanan |
-| `npm run test:e2e` | Tes Playwright: alur lengkap, gerak, layout di 6 ukuran layar. Jalankan `npm run build` dulu. Secara default memakai Google Chrome yang terpasang; set `PW_CHANNEL=chromium` untuk memakai browser bawaan Playwright (`npx playwright install chromium`). |
+| `npm run test:e2e` | Tes Playwright: alur lengkap, gerak, layout di 6 ukuran layar, audio, foto, Spotify; project `iphone` memakai WebKit (`npx playwright install webkit`). Jalankan `npm run build` dulu. Secara default memakai Google Chrome yang terpasang; set `PW_CHANNEL=chromium` untuk memakai browser bawaan Playwright (`npx playwright install chromium`). |
 
 Untuk mengulang dari awal saat menguji, gunakan tombol "Main dari awal" di akhir,
 pilih "Mulai lagi" di dialog resume, atau hapus key `lemorin-progress` di localStorage.
@@ -62,6 +62,20 @@ Untuk memakai file sendiri, taruh di `public/audio/` lalu isi path-nya di
 `audioAssets` pada `src/config/asset-manifest.ts`, misalnya `music.explore: "/audio/explore.mp3"`.
 Kalau file gagal dimuat, otomatis kembali ke suara sintetis.
 
+### Lagu Spotify
+Tombol di pojok kanan atas membuka kartu **Suara & musik**: saklar suara game dan
+pemutar Spotify untuk lagu pilihan Arin. Ganti lagunya di `spotifyTrack.id` pada
+`src/config/asset-manifest.ts` (bagian setelah `/track/` di link Spotify).
+- Pemutar baru dimuat dari Spotify setelah tombol "Buka pemutar Spotify" ditekan.
+- Tanpa login Spotify di browser, biasanya hanya cuplikan 30 detik yang bisa diputar.
+- Selama pemutar aktif, musik & ombak game dijeda (efek suara tetap jalan).
+
+### iPhone / Safari
+- Audio dibuka pada gesture yang diakui iOS (`touchend`/`click`), diulang sampai berhasil.
+- Saklar senyap iPhone: sesi audio diset ke mode "playback" (`navigator.audioSession`,
+  atau trik `<audio>` hening untuk iOS lama/in-app browser), jadi efek suara tetap bunyi.
+- Kalau tetap tidak bunyi: pastikan volume media iPhone naik dan suara game nyala di kartu.
+
 Audio baru dimulai setelah interaksi pertama (tidak ada autoplay), bisa dimatikan
 lewat tombol di pojok kanan atas, dan berhenti saat tab tidak aktif.
 Semua feedback suara punya padanan visual, jadi pengalaman tetap lengkap tanpa suara.
@@ -91,7 +105,7 @@ src/
   components/
     ExperienceShell.tsx     pemilihan scene, simpan progres, resume, audio per tahap
     AudioProvider.tsx
-    ui/                     Button, Dialog (focus trap), TypewriterText, AudioControls
+    ui/                     Button, Dialog (focus trap), TypewriterText, SoundCard (saklar suara + Spotify)
     scenes/                 Intro, WaveTransition, Story, Code (SecretCodeForm, HintPanel, UnlockSequence), Welcome
     world/                  WorldScene, WorldLayers (parallax), WorldObject, MobileControls
     overlays/               QuizDialog, PhotoReveal, LetterDialog, MemoryAlbum, Resume/Confirm/Speech dialog
@@ -142,6 +156,7 @@ Belum pernah di-deploy dari repo ini. Langkah berikut sesuai konfigurasi yang ad
   **mengurangi** pengindeksan mesin pencari. Ini tidak mencegah akses.
 - Tidak ada analytics, tracking, form, atau API key. Progres hanya disimpan di
   localStorage perangkat pemain. Tidak ada foto atau interaksi yang dikirim ke pihak ketiga.
+  Satu-satunya layanan luar adalah pemutar Spotify, dan itu hanya dimuat kalau pemain menekannya.
 - Tidak ada fitur mikrofon dan tidak ada permintaan izin apa pun.
 - Situs bisa dimainkan kapan saja, termasuk sebelum tanggal ulang tahun.
 
@@ -149,7 +164,7 @@ Belum pernah di-deploy dari repo ini. Langkah berikut sesuai konfigurasi yang ad
 
 | Aset | Status sekarang |
 | --- | --- |
-| `nindy-01.jpg`, `nindy-02.jpg`, `nindy-03.jpg`, `nindy-birthday.jpg` | Belum ada → ilustrasi pengganti otomatis |
+| `nindy-01.jpg`, `nindy-02.jpg`, `nindy-03.jpg`, `nindy-birthday.jpg` | Sudah ada (disajikan langsung + di-preload sejak layar sambutan) |
 | Musik eksplorasi & finale | Musik kotak sintetis (Web Audio) |
 | Ambience ombak | Noise terfilter sintetis |
 | Semua SFX (klik, petunjuk, kunci, benar/salah, foto, surat, tirai, tiup, perayaan) | Sintetis |

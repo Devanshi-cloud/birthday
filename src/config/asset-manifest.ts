@@ -23,6 +23,16 @@ export const photoAssets: Record<PhotoId | "birthday", PhotoAsset> = {
   birthday: { src: "/images/photos/nindy-birthday.jpg", width: 800, height: 1000 },
 };
 
+/**
+ * Lagu pilihan di kartu "Suara & musik". Ganti ID-nya dengan lagu lain dari Spotify:
+ * ambil bagian setelah /track/ pada link, mis. open.spotify.com/track/<ID>?si=...
+ * Pemutar Spotify baru dimuat setelah tombol putar ditekan.
+ */
+export const spotifyTrack = {
+  id: "6cnhP7JmTV1CHJJEonNC4b",
+  label: "Lagu dari Arin",
+} as const;
+
 export type SfxName =
   | "click"
   | "hint"

@@ -15,6 +15,8 @@ export default defineConfig({
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"], channel: process.env.PW_CHANNEL ?? "chrome", viewport: { width: 1366, height: 768 } } },
     { name: "mobile", use: { ...devices["Pixel 7"], channel: process.env.PW_CHANNEL ?? "chrome", viewport: { width: 390, height: 844 } } },
+    // Safari/iPhone (WebKit). Butuh: npx playwright install webkit
+    { name: "iphone", use: { ...devices["iPhone 14"] }, testMatch: /(media|journey)\.spec\.ts/ },
   ],
   webServer: {
     // Jalankan `npm run build` lebih dulu.
