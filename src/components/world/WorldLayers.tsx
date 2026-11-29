@@ -80,6 +80,22 @@ function HedgeArch({ open }: { open: boolean }) {
   );
 }
 
+function ArcheryTarget({ completed }: { completed: boolean }) {
+  return (
+    <svg viewBox="0 0 120 180" className="h-full w-full overflow-visible" aria-hidden="true">
+      <ellipse cx="60" cy="174" rx="35" ry="5" fill={C.ink} opacity="0.13" />
+      <path d="M60 106 V170" stroke={C.woodDeep} strokeWidth="8" strokeLinecap="round" />
+      <circle cx="60" cy="67" r="52" fill={C.wood} {...line} />
+      <circle cx="60" cy="67" r="43" fill={C.white} stroke={C.ink} strokeWidth="2" />
+      <circle cx="60" cy="67" r="33" fill={C.coral} stroke={C.ink} strokeWidth="2" />
+      <circle cx="60" cy="67" r="22" fill={C.white} stroke={C.ink} strokeWidth="2" />
+      <circle cx="60" cy="67" r="12" fill={completed ? C.teal : C.gold} stroke={C.ink} strokeWidth="2" />
+      <circle cx="60" cy="67" r="4" fill={C.ink} />
+      <path d="M45 112 l15 -13 l15 13" fill="none" stroke={C.woodDeep} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 interface Props {
   progress: ProgressState;
   nearby: WorldObjectId | null;
@@ -96,7 +112,7 @@ export function WorldLayers({ progress, nearby, layerRefs, player }: Props) {
   };
   const layerStyle = (i: number) => ({ width: LAYER_WIDTHS[i], height: WORLD_HEIGHT });
   const crabMoved = hasQuiz(progress, "multiplication");
-  const gardenOpen = isMemoryGardenComplete(progress);
+  const gardenOpen = progress.archeryComplete && isMemoryGardenComplete(progress);
 
   return (
     <>
@@ -218,6 +234,19 @@ export function WorldLayers({ progress, nearby, layerRefs, player }: Props) {
           }}
         >
           <CrabCharacter mood={crabMoved ? "happy" : nearby === "crab" ? "talk" : "idle"} className="h-full w-full" />
+        </WorldObject>
+
+        {/* Archery reward range */}
+        <WorldObject
+          x={worldObjects.archery.x}
+          baseline={GROUND_Y + 6}
+          width={108}
+          height={162}
+          z={4}
+          glow={active("archery")}
+          prompt={prompt("archery")}
+        >
+          <ArcheryTarget completed={progress.archeryComplete} />
         </WorldObject>
 
         {/* Taman kenangan */}

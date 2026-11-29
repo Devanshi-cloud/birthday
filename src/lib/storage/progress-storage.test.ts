@@ -33,6 +33,25 @@ describe("validasi data tersimpan", () => {
     expect(parseSavedProgress(data)?.foundPhotos).toEqual(["photo-1"]);
   });
 
+  it("migrates version 1 saves without losing story progress", () => {
+    const legacy = {
+      version: 1,
+      stage: "world",
+      finaleStep: "curtain",
+      completedQuizzes: ["distance", "multiplication"],
+      foundPhotos: ["photo-1", "photo-2"],
+      letterRead: false,
+      tutorialDone: true,
+      soundOn: false,
+      easyMode: true,
+    };
+    expect(parseSavedProgress(legacy)).toMatchObject({
+      stage: "world",
+      foundPhotos: ["photo-1", "photo-2"],
+      archeryComplete: false,
+    });
+  });
+
   it("menolak versi lain atau data rusak", () => {
     expect(parseSavedProgress({ ...initialProgress, version: 999 })).toBeNull();
     expect(parseSavedProgress({ version: SCHEMA_VERSION, stage: "moon" })).toBeNull();

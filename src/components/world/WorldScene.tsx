@@ -12,6 +12,7 @@ import { getBarrierMessage, getInteraction, getObjective } from "@/lib/progressi
 import type { PhotoId, ProgressAction, ProgressState, QuizId } from "@/types/progress";
 import { CrabCharacter } from "@/components/illustrations/CrabCharacter";
 import { NindyCharacter } from "@/components/illustrations/NindyCharacter";
+import { ArcheryGameDialog } from "@/components/overlays/ArcheryGameDialog";
 import { LetterDialog } from "@/components/overlays/LetterDialog";
 import { MemoryAlbum } from "@/components/overlays/MemoryAlbum";
 import { PhotoReveal } from "@/components/overlays/PhotoReveal";
@@ -23,6 +24,7 @@ import { LAYER_FACTORS, WorldLayers } from "./WorldLayers";
 
 type ActiveDialog =
   | { kind: "quiz"; quiz: QuizId }
+  | { kind: "archery" }
   | { kind: "photo"; photo: PhotoId }
   | { kind: "letter"; mode: "first" | "reread" }
   | { kind: "crab-not-ready" }
@@ -45,6 +47,7 @@ export function WorldScene({
   reducedMotion: boolean;
 }) {
   const [dialog, setDialog] = useState<ActiveDialog>(null);
+  const [archeryRewards, setArcheryRewards] = useState<PhotoId[]>([]);
   const [nearby, setNearby] = useState<WorldObjectId | null>(null);
   const [barrierHint, setBarrierHint] = useState<string | null>(null);
   const audio = useAudio();
@@ -104,6 +107,10 @@ export function WorldScene({
         audio.play("click");
         setDialog({ kind: "crab-not-ready" });
         break;
+      case "archery":
+        audio.play("click");
+        setDialog({ kind: "archery" });
+        break;
       case "photo":
         audio.play("photo");
         dispatch({ type: "FIND_PHOTO", photo: it.photo });
@@ -153,6 +160,25 @@ export function WorldScene({
   const goNext = () => {
     audio.play("click");
     movement.goTo(worldObjects[objective.targetId].x, reducedMotion);
+  };
+
+  const completeArchery = () => {
+    const rewards: [PhotoId, PhotoId, PhotoId] = ["photo-4", "photo-5", "photo-6"];
+    audio.play("correct");
+    dispatch({ type: "COMPLETE_ARCHERY" });
+    rewards.forEach((photo) => dispatch({ type: "FIND_PHOTO", photo }));
+    setArcheryRewards(rewards.slice(1));
+    setDialog({ kind: "photo", photo: rewards[0] });
+  };
+
+  const closePhoto = () => {
+    const [nextReward, ...remaining] = archeryRewards;
+    if (nextReward) {
+      setArcheryRewards(remaining);
+      setDialog({ kind: "photo", photo: nextReward });
+      return;
+    }
+    setDialog(null);
   };
 
   const closeDialog = () => setDialog(null);
@@ -288,7 +314,8 @@ export function WorldScene({
           onClose={closeDialog}
         />
       )}
-      {dialog?.kind === "photo" && <PhotoReveal photoId={dialog.photo} onClose={closeDialog} />}
+      {dialog?.kind === "archery" && <ArcheryGameDialog onComplete={completeArchery} onClose={closeDialog} />}
+      {dialog?.kind === "photo" && <PhotoReveal photoId={dialog.photo} onClose={closePhoto} />}
       {dialog?.kind === "letter" && <LetterDialog mode={dialog.mode} onClose={closeDialog} />}
       {dialog?.kind === "crab-not-ready" && (
         <SpeechDialog

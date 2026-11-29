@@ -15,11 +15,12 @@ const SIZES = [
 
 function seedState(state: Record<string, unknown>) {
   return JSON.stringify({
-    version: 1,
+    version: 2,
     stage: "world",
     finaleStep: "curtain",
     completedQuizzes: [],
     foundPhotos: [],
+    archeryComplete: false,
     letterRead: false,
     tutorialDone: false,
     soundOn: false,
@@ -69,9 +70,9 @@ test.describe("layout responsif", () => {
         ["4-code", { stage: "code" }],
         ["5-welcome", { stage: "welcome" }],
         ["6-world", { stage: "world" }],
-        ["7-world-memory", { stage: "world", tutorialDone: true, completedQuizzes: ["distance", "multiplication"], foundPhotos: ["photo-1"] }],
-        ["8-finale", { stage: "finale", finaleStep: "wish", completedQuizzes: ["distance", "multiplication"], foundPhotos: ["photo-1", "photo-2", "photo-3"], letterRead: true }],
-        ["9-final", { stage: "finale", finaleStep: "done", completedQuizzes: ["distance", "multiplication"], foundPhotos: ["photo-1", "photo-2", "photo-3"], letterRead: true }],
+        ["7-world-memory", { stage: "world", tutorialDone: true, completedQuizzes: ["distance", "multiplication"], foundPhotos: ["photo-1"], archeryComplete: true }],
+        ["8-finale", { stage: "finale", finaleStep: "wish", completedQuizzes: ["distance", "multiplication"], foundPhotos: ["photo-1", "photo-2", "photo-3", "photo-4", "photo-5", "photo-6"], archeryComplete: true, letterRead: true }],
+        ["9-final", { stage: "finale", finaleStep: "done", completedQuizzes: ["distance", "multiplication"], foundPhotos: ["photo-1", "photo-2", "photo-3", "photo-4", "photo-5", "photo-6"], archeryComplete: true, letterRead: true }],
       ] as const) {
         await page.evaluate((v) => localStorage.setItem("lemorin-progress", v), seedState(state));
         await page.reload();

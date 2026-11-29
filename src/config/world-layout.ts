@@ -14,7 +14,7 @@ export const INTERACT_RADIUS = 95;
 /** Kecepatan jalan dalam world unit per detik. */
 export const WALK_SPEED = 260;
 
-export type WorldObjectId = "sign" | "bottle" | "crab" | "bench" | "lamp" | "mailbox" | "stage";
+export type WorldObjectId = "sign" | "bottle" | "crab" | "archery" | "bench" | "lamp" | "mailbox" | "stage";
 
 export interface WorldObjectDef {
   id: WorldObjectId;
@@ -29,6 +29,7 @@ export const worldObjects: Record<WorldObjectId, WorldObjectDef> = {
   sign: { id: "sign", x: 820, action: "Read the project board", place: "Project board" },
   bottle: { id: "bottle", x: 1830, action: "Look inside", place: "Flower garden" },
   crab: { id: "crab", x: 2330, action: "Talk to the crab", place: "Path guardian" },
+  archery: { id: "archery", x: 2520, action: "Play the bow-and-arrow game", place: "Archery range" },
   bench: { id: "bench", x: 2720, action: "Look at the photo by the bench", place: "Garden bench" },
   lamp: { id: "lamp", x: 3040, action: "Look at the photo by the lamp", place: "Garden lamp" },
   mailbox: { id: "mailbox", x: 3340, action: "Open the letter", place: "Mailbox" },
@@ -51,6 +52,7 @@ export const landmarks = {
 export const barriers = {
   beforeBridge: landmarks.bridgeStart - 50,
   beforeCrabPassed: worldObjects.crab.x - 70,
+  beforeArchery: worldObjects.archery.x - 70,
   beforeStage: landmarks.stageArchX - 60,
 } as const;
 
