@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Analytics } from "@vercel/analytics/next";
 import { Caveat, Nunito } from "next/font/google";
 import "./globals.css";
 
@@ -36,10 +35,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${nunito.variable} ${caveat.variable} antialiased`}>
-      <body className="min-h-dvh">
-        {children}
-        <Analytics />
-      </body>
+      <body className="min-h-dvh">{children}</body>
     </html>
   );
 }
