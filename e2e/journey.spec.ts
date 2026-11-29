@@ -131,8 +131,13 @@ test.describe("perjalanan lengkap", () => {
     await page.getByTestId("archery-shoot").click();
     await expect(page.getByTestId("archery-feedback")).toHaveText("Bullseye! You won three photo memories.");
     await page.getByTestId("archery-collect").click();
-    for (const title of ["A little love note", "My favorite view", "From the very beginning"]) {
+    for (const [title, caption] of [
+      ["A little love note", "A little reminder that you make every ordinary day feel more beautiful."],
+      ["My favorite view", "The dress I wore when we became us"],
+      ["From the very beginning", "Before I knew what love would feel like."],
+    ] as const) {
       await expect(page.getByRole("dialog")).toContainText(title);
+      await expect(page.getByRole("dialog")).toContainText(caption);
       await page.getByTestId("photo-close").click();
     }
 

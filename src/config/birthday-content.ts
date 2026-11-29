@@ -193,13 +193,13 @@ export const photos: Record<PhotoId, PhotoContent> = {
   "photo-5": {
     id: "photo-5",
     title: "My favorite view",
-    caption: ["A favorite little moment with the person I love most. ❤️"],
+    caption: ["The dress I wore when we became us"],
     alt: "A close-up car selfie of Devanshi wearing a heart pendant",
   },
   "photo-6": {
     id: "photo-6",
     title: "From the very beginning",
-    caption: ["Even then, you were already so precious. ❤️"],
+    caption: ["Before I knew what love would feel like."],
     alt: "A baby photo collage decorated with hearts",
   },
 };
