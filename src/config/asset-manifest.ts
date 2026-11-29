@@ -21,6 +21,9 @@ export const photoAssets: Record<PhotoId | "birthday", PhotoAsset> = {
   "photo-2": { src: "/images/photos/prashant-portrait.jpeg", width: 1102, height: 620 },
   "photo-3": { src: "/images/photos/shared-coffee.jpeg", width: 680, height: 1208 },
   birthday: { src: "/images/photos/prashant-selfie.png", width: 1486, height: 840 },
+  "photo-4": { src: "/images/photos/devanshi-mirror.png", width: 678, height: 1212 },
+  "photo-5": { src: "/images/photos/devanshi-car-selfie.jpeg", width: 1600, height: 1600 },
+  "photo-6": { src: "/images/photos/devanshi-baby-collage.jpeg", width: 1538, height: 1078 },
 };
 
 /**

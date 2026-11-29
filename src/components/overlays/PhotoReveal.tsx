@@ -8,7 +8,14 @@ import { Dialog } from "@/components/ui/Dialog";
 import { Sparkles } from "@/components/illustrations/Effects";
 import { PhotoImage, PolaroidFrame } from "@/components/illustrations/PolaroidFrame";
 
-const VARIANT: Record<PhotoId, number> = { "photo-1": 0, "photo-2": 1, "photo-3": 2 };
+const VARIANT: Record<PhotoId, number> = {
+  "photo-1": 0,
+  "photo-2": 1,
+  "photo-3": 2,
+  "photo-4": 3,
+  "photo-5": 4,
+  "photo-6": 5,
+};
 
 /** Foto muncul dalam bingkai polaroid beserta caption. */
 export function PhotoReveal({ photoId, onClose }: { photoId: PhotoId; onClose: () => void }) {

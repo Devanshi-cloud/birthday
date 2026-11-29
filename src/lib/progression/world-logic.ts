@@ -24,6 +24,7 @@ import {
 
 export type Interaction =
   | { kind: "quiz"; quiz: QuizId }
+  | { kind: "archery" }
   | { kind: "crab-not-ready" }
   | { kind: "photo"; photo: PhotoId }
   | { kind: "letter" }
@@ -33,6 +34,7 @@ export type Interaction =
 export function getMaxPlayerX(s: ProgressState): number {
   if (!hasQuiz(s, "distance")) return barriers.beforeBridge;
   if (!hasQuiz(s, "multiplication")) return barriers.beforeCrabPassed;
+  if (!s.archeryComplete) return barriers.beforeArchery;
   if (!isMemoryGardenComplete(s)) return barriers.beforeStage;
   return WORLD_MAX_X;
 }
@@ -40,6 +42,7 @@ export function getMaxPlayerX(s: ProgressState): number {
 export function getBarrierMessage(s: ProgressState): string {
   if (!hasQuiz(s, "distance")) return worldText.barrierBridge;
   if (!hasQuiz(s, "multiplication")) return worldText.barrierCrab;
+  if (!s.archeryComplete) return worldText.barrierArchery;
   return worldText.barrierStage;
 }
 
@@ -55,6 +58,8 @@ export function getInteraction(id: WorldObjectId, s: ProgressState): Interaction
       return hasPhoto(s, "photo-1")
         ? { kind: "quiz", quiz: "multiplication" }
         : { kind: "crab-not-ready" };
+    case "archery":
+      return hasQuiz(s, "multiplication") && !s.archeryComplete ? { kind: "archery" } : null;
     case "bench":
       return canFindPhoto(s, "photo-2") ? { kind: "photo", photo: "photo-2" } : null;
     case "lamp":
@@ -77,10 +82,13 @@ export function getObjective(s: ProgressState): Objective {
     return { text: "Read the project board before the bridge", targetId: "sign" };
   }
   if (!hasPhoto(s, "photo-1")) {
-    return { text: "Cari yang berkilau di dekat bunga", targetId: "bottle", detail: photoOneHint };
+    return { text: "Find the sparkle near the flowers", targetId: "bottle", detail: photoOneHint };
   }
   if (!hasQuiz(s, "multiplication")) {
-    return { text: "Temui penjaga jalan", targetId: "crab" };
+    return { text: "Talk to the path guardian", targetId: "crab" };
+  }
+  if (!s.archeryComplete) {
+    return { text: "Hit three bullseyes to win your photo memories", targetId: "archery" };
   }
   if (!isMemoryGardenComplete(s)) {
     const targetId: WorldObjectId = !hasPhoto(s, "photo-2")
@@ -89,7 +97,7 @@ export function getObjective(s: ProgressState): Objective {
         ? "lamp"
         : "mailbox";
     return {
-      text: `Jelajahi taman kenangan · ${memoryCount(s)}/3`,
+      text: `Explore the memory garden · ${memoryCount(s)}/3`,
       targetId,
     };
   }

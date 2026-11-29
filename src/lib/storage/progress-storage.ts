@@ -14,12 +14,13 @@ import type {
 import { toCheckpoint } from "@/lib/progression/progress-machine";
 
 export const STORAGE_KEY = "lemorin-progress";
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 const STAGES: readonly Stage[] = ["intro", "story", "code", "unlocking", "welcome", "world", "finale"];
 const FINALE_STEPS: readonly FinaleStep[] = ["curtain", "opening", "wish", "blow", "celebrating", "done"];
 const QUIZ_IDS: readonly QuizId[] = ["distance", "multiplication"];
-const PHOTO_IDS: readonly PhotoId[] = ["photo-1", "photo-2", "photo-3"];
+const LEGACY_PHOTO_IDS: readonly PhotoId[] = ["photo-1", "photo-2", "photo-3"];
+const PHOTO_IDS: readonly PhotoId[] = [...LEGACY_PHOTO_IDS, "photo-4", "photo-5", "photo-6"];
 
 function isOneOf<T extends string>(list: readonly T[], v: unknown): v is T {
   return typeof v === "string" && (list as readonly string[]).includes(v);
@@ -39,19 +40,21 @@ function uniqueList<T extends string>(list: readonly T[], v: unknown): T[] | nul
 export function parseSavedProgress(raw: unknown): ProgressState | null {
   if (typeof raw !== "object" || raw === null) return null;
   const r = raw as Record<string, unknown>;
-  if (r.version !== SCHEMA_VERSION) return null;
+  if (r.version !== 1 && r.version !== SCHEMA_VERSION) return null;
   if (!isOneOf(STAGES, r.stage) || !isOneOf(FINALE_STEPS, r.finaleStep)) return null;
   const completedQuizzes = uniqueList(QUIZ_IDS, r.completedQuizzes);
-  const foundPhotos = uniqueList(PHOTO_IDS, r.foundPhotos);
+  const foundPhotos = uniqueList(r.version === 1 ? LEGACY_PHOTO_IDS : PHOTO_IDS, r.foundPhotos);
   if (!completedQuizzes || !foundPhotos) return null;
   for (const key of ["letterRead", "tutorialDone", "soundOn", "easyMode"] as const) {
     if (typeof r[key] !== "boolean") return null;
   }
+  if (r.version === SCHEMA_VERSION && typeof r.archeryComplete !== "boolean") return null;
   return toCheckpoint({
     stage: r.stage,
     finaleStep: r.finaleStep,
     completedQuizzes,
     foundPhotos,
+    archeryComplete: r.version === 1 ? false : (r.archeryComplete as boolean),
     letterRead: r.letterRead as boolean,
     tutorialDone: r.tutorialDone as boolean,
     soundOn: r.soundOn as boolean,

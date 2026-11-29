@@ -9,7 +9,7 @@ import { Dialog } from "@/components/ui/Dialog";
 import { Envelope } from "@/components/illustrations/MemoryProps";
 import { PhotoImage, PolaroidFrame } from "@/components/illustrations/PolaroidFrame";
 
-const ORDER: PhotoId[] = ["photo-1", "photo-2", "photo-3"];
+const ORDER: PhotoId[] = ["photo-1", "photo-2", "photo-3", "photo-4", "photo-5", "photo-6"];
 
 /** Album kenangan: foto yang sudah ditemukan bisa dibuka kembali. */
 export function MemoryAlbum({

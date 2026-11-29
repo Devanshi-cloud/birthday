@@ -184,6 +184,24 @@ export const photos: Record<PhotoId, PhotoContent> = {
     ],
     alt: "A photo of two drinks shared together at a cafe"
   },
+  "photo-4": {
+    id: "photo-4",
+    title: "A little love note",
+    caption: ["A little reminder that you make every ordinary day feel more beautiful. ❤️"],
+    alt: "Devanshi taking a full-length mirror selfie in a floral dress",
+  },
+  "photo-5": {
+    id: "photo-5",
+    title: "My favorite view",
+    caption: ["The dress I wore when we became us"],
+    alt: "A close-up car selfie of Devanshi wearing a heart pendant",
+  },
+  "photo-6": {
+    id: "photo-6",
+    title: "From the very beginning",
+    caption: ["Before I knew what love would feel like."],
+    alt: "A baby photo collage decorated with hearts",
+  },
 };
 
 export const photoOneHint = "There’s something sparkling near the flowers. Take a closer look…";
@@ -256,5 +274,6 @@ export const worldText = {
   memoryProgress: (n: number, total: number) => `Memories found: ${n}/${total}`,
   barrierBridge: "The bridge is still up. Read the project board first.",
   barrierCrab: "The path guardian crab is still in the way.",
+  barrierArchery: "The archery range is just ahead. Hit three bullseyes to continue.",
   barrierStage: "The path ahead is still closed. Find the garden memories first.",
 };

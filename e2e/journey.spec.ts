@@ -13,11 +13,12 @@ async function seed(page: Page, state: Record<string, unknown>) {
     [
       STORAGE_KEY,
       JSON.stringify({
-        version: 1,
+        version: 2,
         stage: "world",
         finaleStep: "curtain",
         completedQuizzes: [],
         foundPhotos: [],
+        archeryComplete: false,
         letterRead: false,
         tutorialDone: true,
         soundOn: false,
@@ -114,6 +115,32 @@ test.describe("perjalanan lengkap", () => {
     await page.getByTestId("quiz-option-56").click();
     await page.getByTestId("quiz-continue").click();
 
+    // Bow-and-arrow game: aim with keyboard controls and earn all three photo rewards.
+    await next.click();
+    await expect(action).toHaveText("Play the bow-and-arrow game");
+    await action.click();
+    const aim = page.getByTestId("archery-aim");
+    await aim.press("ArrowLeft");
+    await aim.press("ArrowLeft");
+    await page.getByTestId("archery-shoot").click();
+    await aim.press("End");
+    for (let i = 0; i < 33; i++) await aim.press("ArrowLeft");
+    await page.getByTestId("archery-shoot").click();
+    await aim.press("Home");
+    for (let i = 0; i < 35; i++) await aim.press("ArrowRight");
+    await page.getByTestId("archery-shoot").click();
+    await expect(page.getByTestId("archery-feedback")).toHaveText("Bullseye! You won three photo memories.");
+    await page.getByTestId("archery-collect").click();
+    for (const [title, caption] of [
+      ["A little love note", "A little reminder that you make every ordinary day feel more beautiful."],
+      ["My favorite view", "The dress I wore when we became us"],
+      ["From the very beginning", "Before I knew what love would feel like."],
+    ] as const) {
+      await expect(page.getByRole("dialog")).toContainText(title);
+      await expect(page.getByRole("dialog")).toContainText(caption);
+      await page.getByTestId("photo-close").click();
+    }
+
     // Taman kenangan.
     await expect(page.getByTestId("memory-progress")).toHaveText("Memories found: 0/3");
     for (const label of ["Look at the photo by the bench", "Look at the photo by the lamp"]) {
@@ -131,7 +158,7 @@ test.describe("perjalanan lengkap", () => {
 
     // Album: foto tidak dihitung dua kali.
     await page.getByTestId("open-album").click();
-    await expect(page.locator("[data-testid^=album-photo-]")).toHaveCount(3);
+    await expect(page.locator("[data-testid^=album-photo-]")).toHaveCount(6);
     await page.keyboard.press("Escape");
 
     // Panggung.

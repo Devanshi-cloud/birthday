@@ -18,6 +18,7 @@ export const initialProgress: ProgressState = {
   finaleStep: "curtain",
   completedQuizzes: [],
   foundPhotos: [],
+  archeryComplete: false,
   letterRead: false,
   tutorialDone: false,
   soundOn: true,
@@ -58,15 +59,16 @@ export function canTakeQuiz(s: ProgressState, quiz: QuizId): boolean {
 export function canFindPhoto(s: ProgressState, photo: PhotoId): boolean {
   if (s.stage !== "world" || hasPhoto(s, photo)) return false;
   if (photo === "photo-1") return hasQuiz(s, "distance");
-  return hasQuiz(s, "multiplication");
+  if (photo === "photo-2" || photo === "photo-3") return hasQuiz(s, "multiplication") && s.archeryComplete;
+  return s.archeryComplete;
 }
 
 export function canReadLetter(s: ProgressState): boolean {
-  return s.stage === "world" && hasQuiz(s, "multiplication");
+  return s.stage === "world" && hasQuiz(s, "multiplication") && s.archeryComplete;
 }
 
 export function canEnterFinale(s: ProgressState): boolean {
-  return s.stage === "world" && hasQuiz(s, "multiplication") && isMemoryGardenComplete(s);
+  return s.stage === "world" && hasQuiz(s, "multiplication") && s.archeryComplete && isMemoryGardenComplete(s);
 }
 
 function at(s: ProgressState, stage: Stage): boolean {
@@ -107,6 +109,11 @@ export function progressReducer(state: ProgressState, action: ProgressAction): P
       if (quizzes[action.quiz].answer !== action.answer) return state;
       return { ...state, completedQuizzes: [...state.completedQuizzes, action.quiz] };
     }
+
+    case "COMPLETE_ARCHERY":
+      return state.stage === "world" && hasQuiz(state, "multiplication") && !state.archeryComplete
+        ? { ...state, archeryComplete: true }
+        : state;
 
     case "FIND_PHOTO":
       return canFindPhoto(state, action.photo)
