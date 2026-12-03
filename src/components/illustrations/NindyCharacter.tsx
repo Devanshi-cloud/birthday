@@ -81,21 +81,33 @@ export function NindyCharacter({ pose, facing = "right", className = "", title }
 /** A girl avatar who walks just ahead of Prashant along the path. */
 export function GirlCharacter({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 80 160" className={className} role="img" aria-label="Devanshi, guiding Prashant along the path">
-      <ellipse cx="40" cy="154" rx="22" ry="4" fill={C.ink} opacity="0.12" />
-      <path d="M28 82 Q40 75 52 82 L59 132 L21 132Z" fill={C.rose} {...line} />
-      <path d="M30 128 h12 v20 h-12Z M42 128 h12 v20 h-12Z" fill={C.skin} {...line} />
-      <path d="M26 145 h16 q4 0 5 5 H24Z M42 145 h15 q5 0 6 5 H42Z" fill={C.cream} {...line} />
-      <path d="M27 84 Q17 103 20 124 L30 126 L36 91Z M52 84 Q62 103 59 124 L49 126 L44 91Z" fill={C.skin} {...line} />
-      <circle cx="40" cy="53" r="25" fill={C.skin} {...line} />
-      <path d="M15 52 Q13 26 39 24 Q67 24 65 54 L60 71 Q54 58 56 43 Q38 49 20 42 L21 70Z" fill={C.hair} {...line} />
-      <path d="M24 47 L34 47 M46 47 L56 47" stroke={C.ink} strokeWidth="2" strokeLinecap="round" />
-      <ellipse cx="31" cy="54" rx="2.5" ry="3.5" fill={C.ink} />
-      <ellipse cx="49" cy="54" rx="2.5" ry="3.5" fill={C.ink} />
-      <path d="M35 65 Q40 70 46 65" fill="none" stroke={C.ink} strokeWidth="2" strokeLinecap="round" />
-      <ellipse cx="25" cy="61" rx="4" ry="2" fill={C.blush} opacity="0.55" />
-      <ellipse cx="55" cy="61" rx="4" ry="2" fill={C.blush} opacity="0.55" />
-      <path d="M19 29 Q11 18 20 13 Q31 11 34 25 M59 29 Q70 19 63 13 Q52 11 48 25" fill={C.hair} {...line} />
+    <svg viewBox="0 0 120 270" className={className} role="img" aria-label="Devanshi, guiding Prashant along the path">
+      <ellipse cx="60" cy="263" rx="30" ry="5" fill={C.ink} opacity="0.14" />
+      <path d="M36 48 Q30 23 52 20 Q83 17 89 45 L87 161 Q84 183 74 189 L45 187 Q34 176 32 151Z" fill={C.hair} {...line} />
+      <path d="M43 99 Q60 91 77 99 L79 148 Q60 153 41 148Z" fill={C.cream} {...line} />
+      <path d="M44 98 Q37 120 38 151 L52 153 L55 101Z M76 98 Q83 120 82 151 L68 153 L65 101Z" fill={C.lilac} {...line} />
+      <path d="M44 141 H78 V155 H42Z" fill={C.lilacDeep} {...line} />
+      <rect x="44" y="151" width="20" height="99" rx="8" fill={C.denimDeep} {...line} />
+      <rect x="62" y="151" width="20" height="99" rx="8" fill={C.denim} {...line} />
+      <path d="M43 247 h21 v12 H40 q0-8 3-12Z" fill={C.cream} {...line} />
+      <path d="M62 247 h21 q10 2 12 12 H62Z" fill={C.white} {...line} />
+      <path d="M40 258 h25 M64 255 h25" stroke={C.lilacDeep} strokeWidth="2" strokeLinecap="round" />
+      <path d="M44 99 Q36 110 39 143 L51 149 L54 103Z" fill={C.lilac} {...line} />
+      <path d="M76 99 Q84 110 81 142 L69 149 L66 103Z" fill={C.lilac} {...line} />
+      <circle cx="76" cy="147" r="7" fill={C.skin} {...line} />
+      <rect x="54.5" y="74" width="11" height="23" rx="4" fill={C.skinShade} {...line} />
+      <ellipse cx="60" cy="55" rx="24" ry="25" fill={C.skin} {...line} />
+      <path d="M36 53 Q34 26 54 24 Q78 21 85 42 L82 62 Q75 46 65 43 Q52 48 40 44Z" fill={C.hair} {...line} />
+      <path d="M38 46 Q34 85 39 145 L47 151 Q43 108 46 68Z M81 43 Q87 82 81 145 L73 151 Q77 105 74 65Z" fill={C.hair} {...line} />
+      <path d="M47 49 L56 48 M66 48 L75 49" stroke={C.ink} strokeWidth="2.2" strokeLinecap="round" />
+      <ellipse cx="53" cy="57" rx="3.2" ry="4.2" fill={C.ink} />
+      <ellipse cx="70" cy="57" rx="3.2" ry="4.2" fill={C.ink} />
+      <circle cx="54" cy="55.5" r="1.1" fill={C.white} />
+      <circle cx="71" cy="55.5" r="1.1" fill={C.white} />
+      <ellipse cx="46" cy="65" rx="4" ry="2" fill={C.blush} opacity="0.55" />
+      <ellipse cx="76" cy="65" rx="4" ry="2" fill={C.blush} opacity="0.55" />
+      <path d="M57 69 Q62 74 68 69" fill="none" stroke={C.ink} strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M79 31 Q88 26 87 35 Q84 41 77 37Z" fill={C.gold} {...line} />
     </svg>
   );
 }

@@ -220,7 +220,7 @@ export function WorldScene({
             >
               <div ref={playerPose} data-pose="idle" className="relative h-full w-full">
                 <NindyCharacter className="h-full w-full" />
-                <GirlCharacter className="absolute bottom-0 left-[92px] h-[158px] w-[78px]" />
+                <GirlCharacter className="absolute bottom-0 left-[92px] h-full w-[88px]" />
               </div>
             </div>
           }
