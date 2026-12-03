@@ -303,20 +303,31 @@ body {
 .anim-camera-arrive { animation: camera-arrive 1.4s cubic-bezier(0.25, 0.8, 0.3, 1) both; }
 .anim-grow-tall { animation: grow-tall 1.8s cubic-bezier(0.3, 1.2, 0.5, 1) 0.3s both; transform-origin: bottom center; }
 
-/* ---------- Nindy ---------- */
-.nindy .part { transform-box: view-box; }
-.nindy .eyes { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
-.nindy .hair-back { animation: hair-sway 4s ease-in-out infinite; }
+/* ---------- Character motion ---------- */
+.nindy .part,
+.girl .girl-part { transform-box: view-box; }
+.nindy .eyes,
+.girl .girl-eyes { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
+.nindy .hair-back,
+.girl .girl-hair-back { animation: hair-sway 4s ease-in-out infinite; }
 
-[data-pose="idle"] .nindy .upper { animation: breathe 3.2s ease-in-out infinite; }
+[data-pose="idle"] .nindy .upper,
+[data-pose="idle"] .girl .girl-upper { animation: breathe 3.2s ease-in-out infinite; }
 [data-pose="idle"] .nindy .arm-front { animation: arm-idle 3.2s ease-in-out infinite; }
 [data-pose="idle"] .nindy .arm-back { animation: arm-idle 3.2s ease-in-out infinite reverse; }
+[data-pose="idle"] .girl .girl-arm-front { animation: arm-idle 3.2s ease-in-out infinite; }
+[data-pose="idle"] .girl .girl-arm-back { animation: arm-idle 3.2s ease-in-out infinite reverse; }
 
 [data-pose="walk"] .nindy .leg-front { animation: leg-swing 0.62s ease-in-out infinite; }
 [data-pose="walk"] .nindy .leg-back { animation: leg-swing-rev 0.62s ease-in-out infinite; }
 [data-pose="walk"] .nindy .arm-front { animation: arm-swing 0.62s ease-in-out infinite; }
 [data-pose="walk"] .nindy .arm-back { animation: arm-swing-rev 0.62s ease-in-out infinite; }
 [data-pose="walk"] .nindy .upper { animation: body-bob 0.62s ease-in-out infinite; }
+[data-pose="walk"] .girl .girl-leg-front { animation: leg-swing 0.62s ease-in-out infinite; }
+[data-pose="walk"] .girl .girl-leg-back { animation: leg-swing-rev 0.62s ease-in-out infinite; }
+[data-pose="walk"] .girl .girl-arm-front { animation: arm-swing 0.62s ease-in-out infinite; }
+[data-pose="walk"] .girl .girl-arm-back { animation: arm-swing-rev 0.62s ease-in-out infinite; }
+[data-pose="walk"] .girl .girl-upper { animation: body-bob 0.62s ease-in-out infinite; }
 
 [data-pose="celebrate"] .nindy .arm-front { animation: arm-raise-front 0.7s ease-in-out infinite; }
 [data-pose="celebrate"] .nindy .arm-back { animation: arm-raise-back 0.7s ease-in-out infinite; }
@@ -403,6 +414,12 @@ body {
   .nindy .hair-back,
   .nindy .upper,
   .nindy .whole,
+  .girl .girl-hair-back,
+  .girl .girl-upper,
+  .girl .girl-arm-front,
+  .girl .girl-arm-back,
+  .girl .girl-leg-front,
+  .girl .girl-leg-back,
   .crab .eye-stalk,
   .crab .body,
   .candle-flame .flicker {
