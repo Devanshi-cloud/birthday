@@ -78,6 +78,28 @@ export function NindyCharacter({ pose, facing = "right", className = "", title }
   );
 }
 
+/** A girl avatar who walks just ahead of Prashant along the path. */
+export function GirlCharacter({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 80 160" className={className} role="img" aria-label="Devanshi, guiding Prashant along the path">
+      <ellipse cx="40" cy="154" rx="22" ry="4" fill={C.ink} opacity="0.12" />
+      <path d="M28 82 Q40 75 52 82 L59 132 L21 132Z" fill={C.rose} {...line} />
+      <path d="M30 128 h12 v20 h-12Z M42 128 h12 v20 h-12Z" fill={C.skin} {...line} />
+      <path d="M26 145 h16 q4 0 5 5 H24Z M42 145 h15 q5 0 6 5 H42Z" fill={C.cream} {...line} />
+      <path d="M27 84 Q17 103 20 124 L30 126 L36 91Z M52 84 Q62 103 59 124 L49 126 L44 91Z" fill={C.skin} {...line} />
+      <circle cx="40" cy="53" r="25" fill={C.skin} {...line} />
+      <path d="M15 52 Q13 26 39 24 Q67 24 65 54 L60 71 Q54 58 56 43 Q38 49 20 42 L21 70Z" fill={C.hair} {...line} />
+      <path d="M24 47 L34 47 M46 47 L56 47" stroke={C.ink} strokeWidth="2" strokeLinecap="round" />
+      <ellipse cx="31" cy="54" rx="2.5" ry="3.5" fill={C.ink} />
+      <ellipse cx="49" cy="54" rx="2.5" ry="3.5" fill={C.ink} />
+      <path d="M35 65 Q40 70 46 65" fill="none" stroke={C.ink} strokeWidth="2" strokeLinecap="round" />
+      <ellipse cx="25" cy="61" rx="4" ry="2" fill={C.blush} opacity="0.55" />
+      <ellipse cx="55" cy="61" rx="4" ry="2" fill={C.blush} opacity="0.55" />
+      <path d="M19 29 Q11 18 20 13 Q31 11 34 25 M59 29 Q70 19 63 13 Q52 11 48 25" fill={C.hair} {...line} />
+    </svg>
+  );
+}
+
 /** A small friend character for the opening story. */
 export function FriendCharacter({ color = C.peach, className = "" }: { color?: string; className?: string }) {
   return (
