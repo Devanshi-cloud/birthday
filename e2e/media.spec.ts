@@ -54,11 +54,12 @@ test.describe("foto", () => {
       localStorage.setItem(
         "lemorin-progress",
         JSON.stringify({
-          version: 1,
+          version: 2,
           stage: "world",
           finaleStep: "curtain",
           completedQuizzes: ["distance", "multiplication"],
-          foundPhotos: ["photo-1", "photo-2", "photo-3"],
+          foundPhotos: ["photo-1", "photo-2", "photo-3", "photo-4", "photo-5", "photo-6"],
+          archeryComplete: true,
           letterRead: false,
           tutorialDone: true,
           soundOn: false,
@@ -69,7 +70,7 @@ test.describe("foto", () => {
     await page.goto("/");
     await page.getByTestId("resume-continue").click();
     await page.getByTestId("open-album").click();
-    for (const path of ["prashant-childhood.jpeg", "prashant-portrait.jpeg", "shared-coffee.jpeg"]) {
+    for (const path of ["prashant-childhood.jpeg", "prashant-portrait.jpeg", "shared-coffee.jpeg", "devanshi-mirror.png", "devanshi-car-selfie.jpeg", "devanshi-baby-collage.jpeg"]) {
       const img = page.locator(`[role=dialog] img[src$="/images/photos/${path}"]`).first();
       await expect(img).toHaveClass(/opacity-100/, { timeout: 2000 });
       expect(await img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);

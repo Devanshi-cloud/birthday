@@ -21,13 +21,14 @@ export type FinaleStep =
   | "done"; // ucapan penutup
 
 export type QuizId = "distance" | "multiplication";
-export type PhotoId = "photo-1" | "photo-2" | "photo-3";
+export type PhotoId = "photo-1" | "photo-2" | "photo-3" | "photo-4" | "photo-5" | "photo-6";
 
 export interface ProgressState {
   stage: Stage;
   finaleStep: FinaleStep;
   completedQuizzes: QuizId[];
   foundPhotos: PhotoId[];
+  archeryComplete: boolean;
   letterRead: boolean;
   tutorialDone: boolean;
   soundOn: boolean;
@@ -47,6 +48,7 @@ export type ProgressAction =
   | { type: "ENTER_WORLD" }
   | { type: "TUTORIAL_DONE" }
   | { type: "COMPLETE_QUIZ"; quiz: QuizId; answer: number }
+  | { type: "COMPLETE_ARCHERY" }
   | { type: "FIND_PHOTO"; photo: PhotoId }
   | { type: "READ_LETTER" }
   | { type: "ENTER_FINALE" }

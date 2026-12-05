@@ -27,6 +27,10 @@ const fullWorld: ProgressAction[] = [
   { type: "COMPLETE_QUIZ", quiz: "distance", answer: 300 },
   { type: "FIND_PHOTO", photo: "photo-1" },
   { type: "COMPLETE_QUIZ", quiz: "multiplication", answer: 56 },
+  { type: "COMPLETE_ARCHERY" },
+  { type: "FIND_PHOTO", photo: "photo-4" },
+  { type: "FIND_PHOTO", photo: "photo-5" },
+  { type: "FIND_PHOTO", photo: "photo-6" },
   { type: "FIND_PHOTO", photo: "photo-2" },
   { type: "FIND_PHOTO", photo: "photo-3" },
   { type: "READ_LETTER" },
@@ -78,6 +82,25 @@ describe("alur progres", () => {
   it("jawaban kuis salah tidak dihitung", () => {
     const s = run([...toWorld, { type: "COMPLETE_QUIZ", quiz: "distance", answer: 260 }]);
     expect(s.completedQuizzes).toEqual([]);
+  });
+
+  it("archery must be completed before its three reward photos can be found", () => {
+    const beforeArchery = run([
+      ...toWorld,
+      { type: "COMPLETE_QUIZ", quiz: "distance", answer: 300 },
+      { type: "FIND_PHOTO", photo: "photo-1" },
+      { type: "COMPLETE_QUIZ", quiz: "multiplication", answer: 56 },
+    ]);
+    expect(progressReducer(beforeArchery, { type: "FIND_PHOTO", photo: "photo-4" })).toBe(beforeArchery);
+    expect(progressReducer(beforeArchery, { type: "COMPLETE_ARCHERY" }).archeryComplete).toBe(true);
+    const rewards = run([
+      { type: "HYDRATE", state: beforeArchery },
+      { type: "COMPLETE_ARCHERY" },
+      { type: "FIND_PHOTO", photo: "photo-4" },
+      { type: "FIND_PHOTO", photo: "photo-5" },
+      { type: "FIND_PHOTO", photo: "photo-6" },
+    ]);
+    expect(rewards.foundPhotos).toEqual(["photo-1", "photo-4", "photo-5", "photo-6"]);
   });
 
   it("foto tidak dihitung dua kali", () => {
@@ -135,6 +158,13 @@ describe("logika dunia", () => {
     expect(getMaxPlayerX(world)).toBe(barriers.beforeBridge);
     const afterDistance = progressReducer(world, { type: "COMPLETE_QUIZ", quiz: "distance", answer: 300 });
     expect(getMaxPlayerX(afterDistance)).toBe(barriers.beforeCrabPassed);
+    const afterArchery = run([
+      ...toWorld,
+      { type: "COMPLETE_QUIZ", quiz: "distance", answer: 300 },
+      { type: "FIND_PHOTO", photo: "photo-1" },
+      { type: "COMPLETE_QUIZ", quiz: "multiplication", answer: 56 },
+    ]);
+    expect(getMaxPlayerX(afterArchery)).toBe(barriers.beforeArchery);
     expect(getMaxPlayerX(run(fullWorld))).toBe(WORLD_MAX_X);
   });
 
