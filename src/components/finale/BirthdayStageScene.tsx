@@ -8,7 +8,7 @@ import { useAudio } from "@/components/AudioProvider";
 import { Button } from "@/components/ui/Button";
 import { Curtain } from "@/components/illustrations/Curtain";
 import { Confetti, Sparkles } from "@/components/illustrations/Effects";
-import { NindyCharacter } from "@/components/illustrations/NindyCharacter";
+import { CoupleKiss } from "@/components/illustrations/CoupleKiss";
 import { PhotoImage } from "@/components/illustrations/PolaroidFrame";
 import { Balloon, BirthdayCake, BirthdayStage, Bunting, StringLights } from "@/components/illustrations/StageProps";
 import { C } from "@/components/illustrations/palette";
@@ -101,7 +101,10 @@ export function BirthdayStageScene({
             <BirthdayCake lit={candlesLit} className="w-full" />
           </div>
           {step === "done" && (
-            <NindyCharacter pose="celebrate" className="anim-fade-in absolute bottom-[7%] left-[8%] h-[46%] w-auto" />
+            <CoupleKiss
+              reducedMotion={reducedMotion}
+              className="anim-fade-in absolute bottom-[7%] left-[8%] h-[46%] w-[min(42%,250px)]"
+            />
           )}
           <Curtain open={opened} reducedMotion={reducedMotion} />
         </div>

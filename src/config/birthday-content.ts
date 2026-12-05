@@ -92,12 +92,84 @@ export const hints: Hint[] = [
   { id: "year", position: "End", text: "He's turning 24 in 2026. What year was he born? Take the last two digits.", reveal: "02" },
 ];
 
+export const poem = {
+  title: "A Dream About Us",
+  text: `Last night, I saw a dream about us.
+
+It was morning, soft and golden,
+the sun was waking slowly,
+and we were somewhere in a field
+where the sunflowers seemed to go on forever.
+
+We were running through them, laughing,
+with the flowers brushing against our hands,
+and that cool little breeze kept following us,
+playing with your hair as you ran.
+
+I remember your laughter.
+
+It was everywhere,
+somewhere between the sound of the wind
+and the flowers moving in the morning air.
+
+You kept running ahead of me,
+and I kept trying to catch you,
+but honestly, I wasn't in much of a hurry.
+
+I think I just wanted to watch you smile.
+
+The whole world looked golden that morning.
+The sky was blue,
+the breeze was light,
+and for once, nothing felt out of place.
+
+Just you and me,
+running without a reason,
+laughing without a care,
+with the wind in our hair
+and sunlight everywhere.
+
+Then you turned around.
+
+You looked at me and smiled,
+and somehow, for that little while,
+everything became still.
+
+The flowers kept dancing,
+the wind kept blowing,
+but I only remember you.
+
+I remember wishing that morning
+would forget how to end.
+
+I wanted to stay there with you,
+just a little longer,
+in that field of gold,
+where the breeze was cold
+and your smile made everything warm.
+
+Maybe it was only a dream.
+
+But if dreams have a place
+where beautiful moments stay,
+then I know where I'd go tonight.
+
+Back to that field,
+back to that morning,
+back to the wind through the flowers...
+
+and back to you,
+running ahead of me,
+laughing as I try to catch you. 💙`,
+} as const;
+
 export const welcome = {
   title: "Welcome to our world, Prashant.",
   lines: [
-    "Today, no deadlines to chase, no work to worry about.",
+    "This world was created and inspired by your poem.",
     "Just follow the path. I've left a few little surprises along the way, each one with a piece of us in it. ❤️",
   ],
+  poemButton: "Open the poem",
   button: "Time to explore! 🗺️",
 };
 

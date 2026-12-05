@@ -78,7 +78,13 @@ test.describe("perjalanan lengkap", () => {
     await input.press("Enter");
     await page.getByTestId("skip-unlock").click();
 
-    // Sambutan & dunia.
+    // The poem can be opened and read from the welcome screen.
+    await page.getByTestId("open-poem").click();
+    await expect(page.getByTestId("poem-body")).toContainText("Last night, I saw a dream about us.");
+    await expect(page.getByTestId("poem-body")).toContainText("laughing as I try to catch you.");
+    await page.getByTestId("poem-close").click();
+
+    // Welcome & world.
     await page.getByTestId("enter-world").click();
     await page.getByTestId("tutorial-done").click();
     await page.getByTestId("toggle-easy").click();
@@ -170,6 +176,7 @@ test.describe("perjalanan lengkap", () => {
     await page.getByTestId("wish-ready").click();
     await page.getByTestId("blow-click").click();
     await expect(page.getByTestId("final-message")).toContainText("Stay Blessed baby!");
+    await expect(page.getByRole("img", { name: "Prashant and Devanshi share a gentle kiss" })).toBeVisible();
 
     // Refresh → resume ke checkpoint stabil.
     await page.reload();
@@ -210,9 +217,12 @@ test.describe("gerak karakter", () => {
     await page.goto("/");
     await page.getByTestId("resume-continue").click();
     const start = await playerX(page);
+    const playerPose = page.getByTestId("player-pose");
+    await expect(playerPose.locator(".nindy")).toHaveCount(2);
 
     await page.keyboard.down("ArrowRight");
     await page.waitForTimeout(600);
+    await expect(playerPose).toHaveAttribute("data-pose", "walk");
     expect(await playerX(page)).toBeGreaterThan(start + 50);
     await page.waitForTimeout(2500);
     await page.keyboard.up("ArrowRight");

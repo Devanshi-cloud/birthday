@@ -11,7 +11,7 @@ import { preloadPhotos } from "@/lib/preload-photos";
 import { getBarrierMessage, getInteraction, getObjective } from "@/lib/progression/world-logic";
 import type { PhotoId, ProgressAction, ProgressState, QuizId } from "@/types/progress";
 import { CrabCharacter } from "@/components/illustrations/CrabCharacter";
-import { NindyCharacter } from "@/components/illustrations/NindyCharacter";
+import { GirlCharacter, NindyCharacter } from "@/components/illustrations/NindyCharacter";
 import { ArcheryGameDialog } from "@/components/overlays/ArcheryGameDialog";
 import { LetterDialog } from "@/components/overlays/LetterDialog";
 import { MemoryAlbum } from "@/components/overlays/MemoryAlbum";
@@ -244,8 +244,9 @@ export function WorldScene({
               style={{ top: PLAYER_BOX.groundY - PLAYER_BOX.height + 4, width: PLAYER_BOX.width, height: PLAYER_BOX.height, zIndex: 8 }}
               aria-hidden="true"
             >
-              <div ref={playerPose} data-pose="idle" className="h-full w-full">
-                <NindyCharacter className="h-full w-full" />
+              <div ref={playerPose} data-pose="idle" data-testid="player-pose" className="relative h-full w-full">
+                <GirlCharacter className="absolute bottom-0 -left-20 h-[90%] w-auto" />
+                <NindyCharacter className="absolute bottom-0 left-0 h-full w-full" />
               </div>
             </div>
           }
